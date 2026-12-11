@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarmfork.local/contracts/event.schema.json",
+  "title": "SwarmFork Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "type", "description", "probability", "magnitude", "impact"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "competitor",
+        "media",
+        "influencer",
+        "regulator",
+        "rumor",
+        "early_adopter",
+        "internal"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "probability": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "magnitude": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "impact": {
+      "$ref": "#/$defs/impact_vector"
+    }
+  },
+  "$defs": {
+    "trait_weight": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0
+    },
+    "impact_vector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "price_sens",
+        "tech_savvy",
+        "risk_tol",
+        "loyalty",
+        "influence",
+        "media_exposure"
+      ],
+      "properties": {
+        "price_sens": { "$ref": "#/$defs/trait_weight" },
+        "tech_savvy": { "$ref": "#/$defs/trait_weight" },
+        "risk_tol": { "$ref": "#/$defs/trait_weight" },
+        "loyalty": { "$ref": "#/$defs/trait_weight" },
+        "influence": { "$ref": "#/$defs/trait_weight" },
+        "media_exposure": { "$ref": "#/$defs/trait_weight" }
+      }
+    }
+  }
+}

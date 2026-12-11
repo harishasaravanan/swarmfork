@@ -1,0 +1,20 @@
+seed: 42
+personas: 500
+depth: 3
+branching: 3
+gamma: 1.5
+lambda: 0.25
+beta: 1.3
+diffusion_steps: 2
+approval_threshold: 0.2
+churn_threshold: -0.4
+disaster_churn: 0.30
+churn_weight: 1.5
+mitigation_clamp: 0.5
+llm:
+  mode: "off"      # live | record | replay | off (default off per AGENTS.md §2)
+  provider: ""
+  model: ""
+  max_usd: 5.0
+  retries: 2
+  timeout_s: 20

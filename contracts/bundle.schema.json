@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarmfork.local/contracts/bundle.schema.json",
+  "title": "SwarmFork Run Bundle",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "run_id",
+    "move",
+    "preset",
+    "mode",
+    "degraded",
+    "degraded_reason",
+    "config",
+    "personas",
+    "nodes",
+    "plan_metrics",
+    "labels"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "move": { "type": "string", "minLength": 1 },
+    "preset": { "type": "string", "minLength": 1 },
+    "mode": {
+      "type": "string",
+      "enum": ["live", "replay", "template", "scripted", "manual"]
+    },
+    "degraded": { "type": "boolean" },
+    "degraded_reason": { "type": ["string", "null"] },
+    "config": { "type": "object" },
+    "personas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "segment", "bio", "traits", "xy", "initial_stance", "is_influencer"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 0 },
+          "segment": { "type": "string" },
+          "bio": { "type": "string" },
+          "traits": {
+            "type": "object",
+            "required": [
+              "price_sens",
+              "tech_savvy",
+              "risk_tol",
+              "loyalty",
+              "influence",
+              "media_exposure"
+            ],
+            "additionalProperties": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+          },
+          "xy": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "number" }
+          },
+          "initial_stance": { "type": "number", "minimum": -1.0, "maximum": 1.0 },
+          "is_influencer": { "type": "boolean" }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 3,
+        "items": { "type": "number" }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "parent_id", "depth", "event", "path_probability", "metrics", "state"],
+        "properties": {
+          "id": { "type": "string" },
+          "parent_id": { "type": ["string", "null"] },
+          "depth": { "type": "integer", "minimum": 0 },
+          "event": { "type": ["object", "null"] },
+          "path_probability": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+          "metrics": {
+            "type": "object",
+            "required": ["approval", "churn", "polarization", "value_r", "disaster"],
+            "properties": {
+              "approval": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "churn": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+              "polarization": { "type": "number", "minimum": 0.0 },
+              "value_r": { "type": "number" },
+              "disaster": { "type": "boolean" }
+            }
+          },
+          "state": {
+            "type": "array",
+            "items": { "type": "number", "minimum": -1.0, "maximum": 1.0 }
+          }
+        }
+      }
+    },
+    "plan_metrics": {
+      "type": "object",
+      "required": ["expected_value", "worst_case", "worst_path", "p_disaster", "top_objections"],
+      "properties": {
+        "expected_value": { "type": "number" },
+        "worst_case": { "type": "number" },
+        "worst_path": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "p_disaster": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "top_objections": { "type": "array" }
+      }
+    },
+    "autowin": {
+      "type": ["object", "null"]
+    },
+    "labels": {
+      "type": "object",
+      "required": ["mode", "assumptions"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["live", "replay", "template", "scripted", "manual"]
+        },
+        "assumptions": { "type": "string" }
+      }
+    }
+  }
+}
