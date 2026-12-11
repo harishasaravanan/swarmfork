@@ -7,33 +7,35 @@ This living document tracks the actual data flow and shapes across SwarmFork. St
         |
         v  generate_personas(preset, n=500, seed) + assign_pca_layout(personas, seed)
   personas: list[dict] (len=500)
-        |    id: int, segment: str, bio: str, traits: dict[6 floats in 0..1],
-        |    xy: [float, float], initial_stance: float in [-1,1], is_influencer: bool
+        |    id, segment, bio, traits[6 in 0..1], xy[2], initial_stance, is_influencer
         |
         +---> build_social_graph(personas, k=6, p=0.1, seed) [implemented G1]
-        |       SocialGraph(adj: float64[500,500], weights: float64[500],
-        |                   edges: list[[u,v,w]], stats: dict)
+        |       SocialGraph(adj[500,500], weights[500], edges[[u,v,w]], stats)
         v
-  Launch Move (str) ---> LLMAdapter (off|replay|record|live) [implemented G0]
-        |                    |  cache miss / off -> fallback reason
-        |                    v
-        |               EventTemplateLibrary (30 events, 6-dim impact) [planned P2]
+  Launch Move (str) ---> score_launch_move(move) -> root_event [implemented G2]
+        |            +-> LLMAdapter (off|replay|record|live) [implemented G0]
+        |            +-> generate_events() / select_template_events() [implemented G2]
+        |                  3 events per parent (diversity-checked, probs sum=1.0)
         v
-  TreeEnumerator (depth=3, branching=3 => 39 nodes, 27 leaves) [planned P2]
-        |  per node: simulate_node(s_parent, traits[500,6], graph, impact[6], m) [implemented G1]
-        |            -> s_next: float64[500] in [-1,1] (< 1 ms)
-        |  compute_node_metrics(s_next) -> {approval, churn, polarization, value_r, disaster} [implemented G1]
+  build_tree(depth=3, branching=3) [implemented G2]
+        |  40 nodes total (1 root + 39 branches, 27 leaves)
+        |  per node: simulate_node() -> float16-quantized state[500]
+        |            compute_node_metrics() -> {approval, churn, polarization, value_r, disaster}
         v
-  PlanMetrics + Auto-Win (shock_dampening <= 0.5) [planned P2/P4]
+  compute_plan_metrics(nodes, personas) [implemented G2]
         |  {expected_value, worst_case, worst_path, p_disaster, top_objections}
+        |
+        +---> Auto-Win (shock_dampening <= 0.5) [planned P4]
         v
-  EventLog (events.jsonl) + Bundle (bundle.json, schema S0) + Dashboard [planned P2/P3]
+  EventBus -> runs/tmp/<id>/events.jsonl -> bundle.json + summary.md + results/bundles/*.json [implemented G2]
+        |
+        v
+  FastAPI + WebSocket + Offline HTML/Canvas/D3 Dashboard [planned P3]
 ```
 
-## Implemented Shapes (through Gate G1)
-- **`config.yaml`**: scalar simulation defaults + `llm: {mode, provider, model, max_usd, retries, timeout_s}`.
-- **`LLMAdapter.complete(...) -> LLMResult`**: `{text, mode, cached, degraded, reason, tokens_in, tokens_out, cost_usd}`.
-- **`generate_personas(...) -> list[dict]`** (length 500) + **`personas_to_arrays(...)`**: `(traits: float64[500, 6], s0: float64[500])`.
-- **`build_social_graph(...) -> SocialGraph`**: `adj: float64[500, 500]`, `weights: float64[500]`, `edges: list[[u, v, w]]` (1500 undirected edges for `k=6`), `stats: {n, edge_count, min_degree, mean_degree, max_degree, clustering, influencer_count}`.
-- **`simulate_node(...) -> float64[500]`** + **`compute_node_metrics(...) -> dict`**: `{approval, churn, polarization, value_r, disaster}`.
-- **`data/presets/*.personas.json`**: pre-generated backup JSONs (`mode: "template"`).
+## Implemented Shapes (through Gate G2)
+- **`data/event_templates.json`**: 30 objects matching `contracts/event.schema.json`.
+- **`TreeResult.nodes`**: list of 40 node dicts (`depth=3, branching=3`), each with `{id, parent_id, depth, event, path_probability, metrics, state[500]}`.
+- **`plan_metrics`**: `{expected_value: float, worst_case: float, worst_path: list[str], p_disaster: float, top_objections: list[dict]}`.
+- **`events.jsonl`**: newline-delimited JSON records `{type, ts, run_id, payload}` (`run.start`, `personas.ready`, `node.expanded`, `fallback.step`, `tree.done`, `metrics.ready`, `run.end`).
+- **`results/bundles/<preset>_<slug>.json`**: full bundle (`~339 KB` for depth-3, `500` personas, `1500` edges), schema-valid against `contracts/bundle.schema.json`.

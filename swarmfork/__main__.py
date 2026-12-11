@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from scripts.doctor import run_doctor
+from swarmfork.orchestrator.bundle import run_simulation
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -18,7 +20,11 @@ def build_parser() -> argparse.ArgumentParser:
     run_p = sub.add_parser("run", help="Run a scenario tree simulation")
     run_p.add_argument("--move", required=True, help="Proposed move in plain text")
     run_p.add_argument("--preset", default="tech", help="Crowd preset name")
+    run_p.add_argument("--depth", type=int, default=None, help="Tree depth (1..3)")
     run_p.add_argument("--mode", default=None, help="Override LLM mode (off|replay)")
+    run_p.add_argument("--seed", type=int, default=None, help="Random seed")
+    run_p.add_argument("--out", default=None, help="Optional output bundle JSON path")
+    run_p.add_argument("--runs-dir", default=None, help="Optional runs directory")
 
     sub.add_parser("backtest", help="Run backtest cases B1-B3")
     sub.add_parser("sensitivity", help="Run sensitivity sweep")
@@ -34,8 +40,27 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "doctor":
         return run_doctor()
 
+    if args.command == "run":
+        bundle = run_simulation(
+            move=args.move,
+            preset=args.preset,
+            depth=args.depth,
+            mode=args.mode,
+            seed=args.seed,
+            bundle_out=Path(args.out) if args.out else None,
+            runs_dir=Path(args.runs_dir) if args.runs_dir else None,
+        )
+        pm = bundle["plan_metrics"]
+        print(
+            f"run_id={bundle['run_id']} mode={bundle['mode']} "
+            f"degraded={bundle['degraded']} nodes={len(bundle['nodes'])} "
+            f"expected={pm['expected_value']:+.4f} worst={pm['worst_case']:+.4f} "
+            f"p_disaster={pm['p_disaster']:.4f}"
+        )
+        return 0
+
     print(
-        f"Subcommand '{args.command}' is not implemented yet (scheduled for P2/P4).",
+        f"Subcommand '{args.command}' is not implemented yet (scheduled for P4).",
         file=sys.stderr,
     )
     return 1
