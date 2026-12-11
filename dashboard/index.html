@@ -7,102 +7,166 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <span class="brand">SwarmFork</span>
-    <input id="move-input" type="text" value="Charge Rs 99/month for UPI transfers over Rs 5000" aria-label="Proposed move" />
-    <select id="preset-select" aria-label="Crowd preset">
-      <option value="tech">Tech Consumers</option>
-      <option value="campus">Campus Gen-Z</option>
-      <option value="enterprise">Enterprise Buyers</option>
-    </select>
-    <button id="run-btn" type="button">Run</button>
-    <button id="autowin-btn" class="autowin" type="button">Auto-Win</button>
-    <select id="bundle-select" aria-label="Saved bundles"></select>
-    <label class="badge" style="cursor:pointer;">
-      Load JSON <input id="bundle-file" type="file" accept=".json" style="display:none;" />
-    </label>
-    <span id="mode-badge" class="badge mode-template">mode: template</span>
-    <span id="degraded-badge" class="badge degraded hidden">degraded</span>
-    <span class="badge assumption">Assumptions: config.yaml defaults</span>
-  </header>
-
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="explorer" type="button">Scenario Explorer</button>
-    <button class="tab-btn" data-tab="validation" type="button">Backtest &amp; Sensitivity</button>
-    <span id="status-line" class="small-note" style="margin-left:auto;align-self:center;">Loading bundle...</span>
-  </nav>
-
-  <main id="tab-explorer">
-    <section class="split">
-      <div class="card">
-        <div class="card-header">
-          <h2>Futures Tree (Click Branch to Sync Crowd)</h2>
-          <button id="toggle-tree-btn" class="secondary" type="button">Text Tree Fallback</button>
-        </div>
-        <div id="tree-container"></div>
-        <div class="legend">
-          <span><span class="dot-key" style="background:#10b981;"></span>High Value (R &ge; 0.25)</span>
-          <span><span class="dot-key" style="background:#f59e0b;"></span>Mixed (0 &le; R &lt; 0.25)</span>
-          <span><span class="dot-key" style="background:#ef4444;"></span>Negative / Disaster</span>
-        </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand">SwarmFork</span>
       </div>
+      <input
+        id="move-input"
+        type="text"
+        value="Charge Rs 99/month for UPI transfers over Rs 5000"
+        aria-label="Proposed move"
+      />
+      <select id="preset-select" aria-label="Crowd preset">
+        <option value="tech">Tech Consumers</option>
+        <option value="campus">Campus Gen-Z</option>
+        <option value="enterprise">Enterprise Buyers</option>
+      </select>
+      <button id="run-btn" type="button">Run</button>
+      <button id="autowin-btn" class="coral" type="button">Auto-Win</button>
+      <select id="bundle-select" aria-label="Saved bundles"></select>
+      <label class="file-btn">
+        Load JSON
+        <input id="bundle-file" type="file" accept=".json" style="display:none;" />
+      </label>
+    </header>
 
-      <div class="card">
-        <div class="card-header">
-          <h2>Crowd Map (PCA 2D, Click Any Dot)</h2>
-          <div>
-            <button id="toggle-variant-btn" class="secondary" type="button" disabled>Show Auto-Win Map</button>
-            <button id="toggle-dots-btn" class="secondary" type="button">200-Dot Fallback</button>
+    <div class="subbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="explorer" type="button">Scenario Explorer</button>
+        <button class="tab-btn" data-tab="validation" type="button">Backtest &amp; Sensitivity</button>
+      </div>
+      <div class="btn-group" style="align-items:center;">
+        <span id="status-line" class="small-note">Loading bundle...</span>
+        <span id="mode-badge" class="badge mode-template">mode: template</span>
+        <span id="degraded-badge" class="badge degraded hidden">degraded</span>
+        <span class="badge">Assumptions: config.yaml</span>
+      </div>
+    </div>
+
+    <main id="tab-explorer" style="display:flex;flex-direction:column;gap:12px;">
+      <section class="metrics-row" aria-label="Plan outcome summary">
+        <div class="metric-card">
+          <span class="metric-label">Average Outcome (R)</span>
+          <div class="metric-main">
+            <span id="metric-avg" class="metric-val">—</span>
+            <span id="metric-avg-delta" class="delta-pill delta-flat">base</span>
+          </div>
+          <span id="metric-avg-sub" class="small-note">Expected value across all 27 futures</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Worst Case (R)</span>
+          <div class="metric-main">
+            <span id="metric-worst" class="metric-val">—</span>
+            <span id="metric-worst-delta" class="delta-pill delta-flat">base</span>
+          </div>
+          <span id="metric-worst-sub" class="small-note">Lowest leaf outcome</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Disaster Risk</span>
+          <div class="metric-main">
+            <span id="metric-risk" class="metric-val">—</span>
+            <span id="metric-risk-delta" class="delta-pill delta-flat">base</span>
+          </div>
+          <span id="metric-risk-sub" class="small-note">Probability of &gt;30% crowd churn</span>
+        </div>
+      </section>
+
+      <details id="why-quit-details" class="why-quit">
+        <summary>
+          <span id="why-quit-summary">Why people quit (click to expand)</span>
+          <span id="autowin-note" class="small-note"></span>
+        </summary>
+        <ul id="objections-list"></ul>
+      </details>
+
+      <section class="workspace">
+        <div class="card">
+          <div class="card-header">
+            <h2>Futures Tree</h2>
+            <div class="btn-group">
+              <button id="reset-zoom-btn" class="secondary compact" type="button">Reset View</button>
+              <button id="toggle-tree-btn" class="secondary compact" type="button">Text Tree</button>
+            </div>
+          </div>
+          <div id="tree-container"></div>
+          <div class="legend">
+            <span><span class="dot-key" style="background:#16A34A;"></span>Good</span>
+            <span><span class="dot-key" style="background:#D97706;"></span>Shaky</span>
+            <span><span class="dot-key" style="background:#DC2626;"></span>Bad / Disaster</span>
+            <span class="small-note" style="margin-left:auto;">Scroll to zoom, drag to pan, hover for metrics</span>
           </div>
         </div>
-        <canvas id="crowd-canvas"></canvas>
-        <div class="legend">
-          <span><span class="dot-key" style="background:#10b981;"></span>Approves (s &gt; 0.2)</span>
-          <span><span class="dot-key" style="background:#94a3b8;"></span>Neutral</span>
-          <span><span class="dot-key" style="background:#ef4444;"></span>Churns (s &lt; -0.4)</span>
-          <span><span class="dot-key" style="border:2px solid #facc15;"></span>Top 5% Influencer</span>
-        </div>
-        <p id="node-summary" class="small-note"></p>
-      </div>
-    </section>
 
-    <section class="metrics-grid">
-      <div class="card">
-        <div class="card-header">
-          <h2>Plan Metrics (Original vs Auto-Win)</h2>
-        </div>
-        <table>
-          <thead>
-            <tr><th>Metric</th><th>Original</th><th>Auto-Win</th><th>Delta</th></tr>
-          </thead>
-          <tbody id="metrics-body"></tbody>
-        </table>
-        <p id="autowin-note" class="small-note"></p>
-        <h3 style="font-size:0.9rem;margin:10px 0 4px;">Worst-Leaf Objections</h3>
-        <ul id="objections-list" class="small-note"></ul>
-      </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Crowd Map (500 Personas)</h2>
+            <div class="btn-group">
+              <button id="toggle-variant-btn" class="secondary compact" type="button" disabled>Show Auto-Win Map</button>
+              <button id="toggle-dots-btn" class="secondary compact" type="button">200 Dots</button>
+            </div>
+          </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h2>Persona Card</h2>
-        </div>
-        <div id="persona-card" class="small-note">Click any dot on the Crowd Map to inspect traits and stance trajectory.</div>
-      </div>
-    </section>
-  </main>
+          <div class="crowd-split">
+            <div id="crowd-canvas-wrap">
+              <canvas id="crowd-canvas"></canvas>
+              <div id="hover-pill" class="hover-pill hidden"></div>
+            </div>
 
-  <main id="tab-validation" class="hidden" style="padding:16px;">
-    <section class="metrics-grid" style="padding:0;">
-      <div class="card">
-        <div class="card-header"><h2>Backtest Report (B1–B3, Frozen Parameters)</h2></div>
-        <pre id="backtest-report" class="report-box">Backtest report not generated yet (scheduled in Phase P4: make backtest).</pre>
-      </div>
-      <div class="card">
-        <div class="card-header"><h2>Sensitivity Sweep</h2></div>
-        <pre id="sensitivity-report" class="report-box">Sensitivity report not generated yet (scheduled in Phase P4: make sensitivity).</pre>
-      </div>
-    </section>
-  </main>
+            <aside id="persona-card" class="persona-side hidden" aria-label="Selected persona">
+              <div class="persona-head">
+                <div>
+                  <strong id="p-title" style="font-size:0.9rem;">Persona</strong>
+                  <div id="p-meta" class="small-note"></div>
+                </div>
+                <div class="btn-group" style="align-items:center;">
+                  <span id="p-mood" class="mood-pill mood-shaky">Undecided</span>
+                  <button id="close-persona-btn" class="secondary compact" type="button" aria-label="Close card">×</button>
+                </div>
+              </div>
+              <p id="p-thought" class="thought-quote"></p>
+              <div>
+                <div class="small-note" style="font-weight:500;color:var(--text);margin-bottom:3px;">Why</div>
+                <ul id="p-why" class="why-list"></ul>
+              </div>
+              <div>
+                <div class="small-note" style="font-weight:500;color:var(--text);margin-bottom:3px;">Traits &amp; impact</div>
+                <div id="p-traits"></div>
+              </div>
+              <p id="p-trajectory" class="small-note"></p>
+            </aside>
+          </div>
+
+          <div class="legend">
+            <span><span class="dot-key" style="background:#16A34A;"></span>Supportive</span>
+            <span><span class="dot-key" style="background:#D97706;"></span>Undecided</span>
+            <span><span class="dot-key" style="background:#DC2626;"></span>Churning</span>
+            <span><span class="dot-key" style="border:2px solid #D97706;background:transparent;"></span>Influencer</span>
+            <span id="node-summary" class="small-note" style="margin-left:auto;"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main id="tab-validation" class="hidden">
+      <section class="validation-grid">
+        <div class="card">
+          <div class="card-header"><h2>Backtest Report (B1–B3, Frozen Parameters)</h2></div>
+          <pre id="backtest-report" class="report-box">Backtest report not loaded.</pre>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Sensitivity Sweep (100 Perturbed Runs)</h2></div>
+          <pre id="sensitivity-report" class="report-box">Sensitivity report not loaded.</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="tree-tooltip" class="tree-tooltip hidden"></div>
 
   <script src="vendor/d3.v7.min.js"></script>
   <script src="tree.js"></script>
