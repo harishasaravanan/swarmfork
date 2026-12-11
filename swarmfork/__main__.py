@@ -81,6 +81,18 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    if args.command == "sensitivity":
+        from swarmfork.validate.sensitivity import run_sensitivity
+
+        report = run_sensitivity()
+        print(
+            f"sensitivity mode={report['mode']} n={report['n_runs']} "
+            f"dir_stab={report['direction_stability_pct']}% "
+            f"plan_stab={report['top_plan_stability_pct']}% "
+            f"kendall_tau={report['mean_kendall_tau']}"
+        )
+        return 0
+
     print(
         f"Subcommand '{args.command}' is not implemented yet (scheduled for P4).",
         file=sys.stderr,
