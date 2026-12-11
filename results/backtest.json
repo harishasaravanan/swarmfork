@@ -1,0 +1,105 @@
+{
+  "mode": "template",
+  "prereg_commit": "b9c69c0f8846939d105bad9d2d992d264482f445",
+  "full_hits": 2,
+  "flat_hits": 2,
+  "n_cases": 3,
+  "rows": [
+    {
+      "case_id": "B1",
+      "role": "dev",
+      "verified": false,
+      "known_direction": "negative",
+      "single_shot": {
+        "case_id": "B1",
+        "mode": "manual",
+        "status": "not run",
+        "predicted_direction": null
+      },
+      "flat_crowd": {
+        "case_id": "B1",
+        "system": "flat_crowd",
+        "mode": "template",
+        "delta_net_loyalty": -0.318,
+        "predicted_direction": "negative",
+        "approval": 0.378,
+        "churn": 0.046
+      },
+      "full_swarmfork": {
+        "case_id": "B1",
+        "system": "full_swarmfork",
+        "mode": "template",
+        "median_delta_net_loyalty": -0.564,
+        "predicted_direction": "negative",
+        "expected_value": 0.338511,
+        "worst_case": -0.475,
+        "p_disaster": 0.024594,
+        "worst_branch": "Sharp combined price hike plus service split -> Data privacy audit sparks compliance fear -> Early adopters build workaround scripts -> Top creator posts viral rant thread"
+      }
+    },
+    {
+      "case_id": "B2",
+      "role": "test",
+      "verified": false,
+      "known_direction": "positive",
+      "single_shot": {
+        "case_id": "B2",
+        "mode": "manual",
+        "status": "not run",
+        "predicted_direction": null
+      },
+      "flat_crowd": {
+        "case_id": "B2",
+        "system": "flat_crowd",
+        "mode": "template",
+        "delta_net_loyalty": -0.108,
+        "predicted_direction": "negative",
+        "approval": 0.546,
+        "churn": 0.004
+      },
+      "full_swarmfork": {
+        "case_id": "B2",
+        "system": "full_swarmfork",
+        "mode": "template",
+        "median_delta_net_loyalty": -0.244,
+        "predicted_direction": "negative",
+        "expected_value": 0.472403,
+        "worst_case": -0.476,
+        "p_disaster": 0.026936,
+        "worst_branch": "Password-sharing restriction with paid extra-member tier -> Competitor runs aggressive switching promo -> Data privacy audit sparks compliance fear -> Top creator posts viral rant thread"
+      }
+    },
+    {
+      "case_id": "B3",
+      "role": "test",
+      "verified": false,
+      "known_direction": "negative",
+      "single_shot": {
+        "case_id": "B3",
+        "mode": "manual",
+        "status": "not run",
+        "predicted_direction": null
+      },
+      "flat_crowd": {
+        "case_id": "B3",
+        "system": "flat_crowd",
+        "mode": "template",
+        "delta_net_loyalty": -0.46,
+        "predicted_direction": "negative",
+        "approval": 0.176,
+        "churn": 0.114
+      },
+      "full_swarmfork": {
+        "case_id": "B3",
+        "system": "full_swarmfork",
+        "mode": "template",
+        "median_delta_net_loyalty": -0.714,
+        "predicted_direction": "negative",
+        "expected_value": -0.591155,
+        "worst_case": -1.497,
+        "p_disaster": 0.38628,
+        "worst_branch": "11-25% prepaid tariff hike with flat state rival -> Data privacy audit sparks compliance fear -> Competitor launches zero-fee rival tier -> Fake policy screenshot goes viral"
+      }
+    }
+  ]
+}

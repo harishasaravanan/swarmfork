@@ -2,33 +2,33 @@
 
 ## 1. Status
 - **Phase:** P4 (Auto-Win, Backtest, Sensitivity, Ablation)
-- **Last gate passed:** G3 (`S-freeze` parameters frozen on B1 dev)
-- **Last task done:** T4.2 (Pre-registered backtest protocol, B1 dev verification, tag `S-freeze`)
-- **Date and time:** 2026-12-11T15:24Z
+- **Last gate passed:** G3 (`S-freeze` active)
+- **Last task done:** T4.3 (Backtest `B1`–`B3` scored once under `S-freeze`, `results/backtest.md`)
+- **Date and time:** 2026-12-11T15:33Z
 
 ## 2. Next 3 tasks
-1. **T4.3** — Score B1–B3 once via `make backtest` with frozen `S-freeze` config and write `results/backtest.md`.
-2. **T4.4** — Implement 100-run sensitivity sweep (`swarmfork/validate/sensitivity.py`, `results/sensitivity.json`, `results/figures/sensitivity.png`).
-3. **T4.5** — Implement Ablation A1 table & summary plot (`swarmfork/validate/ablation.py`, `results/ablation_a1.csv`, `results/figures/ablation_a1.png`) + Gate G4 docs (`docs/learn/G4_autowin_and_validation.md`), tag `G4`, and push.
+1. **T4.4** — Implement 100-run sensitivity sweep (`swarmfork/validate/sensitivity.py`) + histogram plot (`results/figures/sensitivity.png`), wired to `make sensitivity`.
+2. **T4.5** — Implement Ablation A1 table & summary plot (`swarmfork/validate/ablation.py`, `results/ablation_a1.csv`, `results/figures/ablation_a1.png`) + Gate G4 docs (`docs/learn/G4_autowin_and_validation.md`), tag `G4`, and push.
+3. **T5.1–T5.2** — Golden run (`runs/golden/`), `record`/`replay` cache freeze, and 3 demo bundles (`results/bundles/`).
 
 ## 3. How to run
 - **Doctor / Lint / Test:** `make doctor`, `make lint`, `make test`
-- **Backtest:** `make backtest` (runs once against `S-freeze` config)
+- **Backtest:** `make backtest` -> `results/backtest.md` (scored once under `S-freeze`: `2 of 3`)
 
 ## 4. File map
-- `data/cases/B{1,2,3}.json`, `data/baselines/B{1,2,3}.json` — Pre-registered case briefs (`"verified": false`, `"authored_by": "coding agent"`) committed at `b9c69c0`.
-- `results/backtest_protocol.md` — Pre-registered protocol with commit hash `b9c69c0f8846939d105bad9d2d992d264482f445`.
-- `swarmfork/validate/backtest.py` — Backtest scoring harness (flat crowd vs full SwarmFork + manual baseline reader).
+- `results/backtest.md`, `results/backtest.json` — Frozen `S-freeze` backtest results (`2/3` full, `2/3` flat, `manual` not run).
+- `results/backtest_protocol.md`, `data/cases/B{1,2,3}.json`, `data/baselines/B{1,2,3}.json` — Pre-registered protocol & briefs.
+- `swarmfork/validate/backtest.py` — Backtest scoring harness.
 - `swarmfork/decision/autowin.py` — Clamped Auto-Win rewriter.
 
 ## 5. Decisions made
-- Default parameters (`gamma=1.5, lambda=0.25, beta=1.3`) predicted `B1` (`negative`) cleanly (`median_delta_net_loyalty = -0.564`), so `config.yaml` is frozen unchanged at tag `S-freeze`.
+- Kept `S-freeze` parameters untouched after scoring `B2` and `B3`. Reported `2 of 3` (`B2` missed as `-0.2440` vs known `positive`) with explicit limitation note.
 
 ## 6. Known issues
-- `B2` and `B3` not yet scored (will be scored ONCE in `T4.3` immediately after `S-freeze`).
+- `B2` counter-case missed under `llm.mode: off` generic templates (documented in `results/backtest.md`).
 
 ## 7. Open questions for the human
-- Human verification of `data/cases/*.json` primary sources (`"verified": false`) and optional manual pasting of single-shot LLM answers in `data/baselines/*.json` remain open.
+- Human verification of `data/cases/*.json` primary sources (`"verified": false`) and optional single-shot LLM entries in `data/baselines/*.json`.
 
 ## 8. Resume prompt
-> Read `AGENTS.md`, `HANDOFF.md`, and `docs/SAD.md` (§7.9–§7.11). Run `make backtest` once (`T4.3`), then implement `T4.4` (sensitivity sweep) and `T4.5` (ablation A1 + Gate G4 docs + tag `G4`).
+> Read `AGENTS.md`, `HANDOFF.md`, and `docs/SAD.md` (§7.10–§7.11). Implement `T4.4` (100-run sensitivity sweep) and `T4.5` (ablation A1 + Gate G4 docs + tag `G4`).
