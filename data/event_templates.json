@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Competitor launches zero-fee rival tier",
+    "type": "competitor",
+    "description": "A major rival removes transfer and base fees for 90 days to poach angry users.",
+    "probability": 0.40,
+    "magnitude": 0.75,
+    "impact": {"price_sens": -0.85, "tech_savvy": -0.10, "risk_tol": -0.15, "loyalty": -0.55, "influence": -0.25, "media_exposure": -0.40}
+  },
+  {
+    "name": "Competitor matches price hike",
+    "type": "competitor",
+    "description": "The top two competitors announce matching fee increases within 48 hours.",
+    "probability": 0.35,
+    "magnitude": 0.55,
+    "impact": {"price_sens": 0.45, "tech_savvy": 0.10, "risk_tol": 0.15, "loyalty": 0.50, "influence": 0.10, "media_exposure": 0.15}
+  },
+  {
+    "name": "Competitor suffers major outage",
+    "type": "competitor",
+    "description": "A rival platform goes down during peak hours, sending switchers back.",
+    "probability": 0.25,
+    "magnitude": 0.60,
+    "impact": {"price_sens": 0.20, "tech_savvy": 0.35, "risk_tol": 0.45, "loyalty": 0.55, "influence": 0.25, "media_exposure": 0.40}
+  },
+  {
+    "name": "Competitor runs aggressive switching promo",
+    "type": "competitor",
+    "description": "A challenger offers instant account migration and cashback to new switchers.",
+    "probability": 0.35,
+    "magnitude": 0.65,
+    "impact": {"price_sens": -0.75, "tech_savvy": -0.25, "risk_tol": -0.20, "loyalty": -0.50, "influence": -0.20, "media_exposure": -0.35}
+  },
+  {
+    "name": "Competitor bundles student discount",
+    "type": "competitor",
+    "description": "A rival introduces a permanent 50% campus discount aimed at young users.",
+    "probability": 0.30,
+    "magnitude": 0.60,
+    "impact": {"price_sens": -0.80, "tech_savvy": -0.15, "risk_tol": -0.10, "loyalty": -0.40, "influence": -0.30, "media_exposure": -0.35}
+  },
+  {
+    "name": "Consumer media publishes critical expose",
+    "type": "media",
+    "description": "National tech press highlights hidden user costs and frustrated customer quotes.",
+    "probability": 0.35,
+    "magnitude": 0.70,
+    "impact": {"price_sens": -0.55, "tech_savvy": -0.20, "risk_tol": -0.45, "loyalty": -0.40, "influence": -0.35, "media_exposure": -0.80}
+  },
+  {
+    "name": "Business press praises unit economics",
+    "type": "media",
+    "description": "Trade outlets argue the move funds reliability and long-term platform health.",
+    "probability": 0.30,
+    "magnitude": 0.45,
+    "impact": {"price_sens": 0.10, "tech_savvy": 0.35, "risk_tol": 0.40, "loyalty": 0.35, "influence": 0.20, "media_exposure": 0.55}
+  },
+  {
+    "name": "Prime-time consumer segment airs complaints",
+    "type": "media",
+    "description": "Evening news runs a 3-minute segment featuring household budget impact.",
+    "probability": 0.25,
+    "magnitude": 0.75,
+    "impact": {"price_sens": -0.70, "tech_savvy": -0.15, "risk_tol": -0.40, "loyalty": -0.35, "influence": -0.30, "media_exposure": -0.85}
+  },
+  {
+    "name": "Comparison review ranks value #1",
+    "type": "media",
+    "description": "An independent benchmark ranks total quality above lower-cost alternatives.",
+    "probability": 0.30,
+    "magnitude": 0.50,
+    "impact": {"price_sens": 0.25, "tech_savvy": 0.55, "risk_tol": 0.35, "loyalty": 0.40, "influence": 0.30, "media_exposure": 0.60}
+  },
+  {
+    "name": "Top creator posts viral rant thread",
+    "type": "influencer",
+    "description": "A popular creator posts a step-by-step guide on how to quit and switch away.",
+    "probability": 0.40,
+    "magnitude": 0.80,
+    "impact": {"price_sens": -0.60, "tech_savvy": -0.30, "risk_tol": -0.25, "loyalty": -0.50, "influence": -0.85, "media_exposure": -0.70}
+  },
+  {
+    "name": "Power users defend reliability gains",
+    "type": "influencer",
+    "description": "Respected domain voices endorse the change as fairer than ad-driven models.",
+    "probability": 0.30,
+    "magnitude": 0.55,
+    "impact": {"price_sens": 0.15, "tech_savvy": 0.60, "risk_tol": 0.35, "loyalty": 0.45, "influence": 0.75, "media_exposure": 0.45}
+  },
+  {
+    "name": "Boycott hashtag trends nationwide",
+    "type": "influencer",
+    "description": "Coordinated memes and boycott calls hit top social feeds for 72 hours.",
+    "probability": 0.30,
+    "magnitude": 0.85,
+    "impact": {"price_sens": -0.65, "tech_savvy": -0.20, "risk_tol": -0.35, "loyalty": -0.60, "influence": -0.80, "media_exposure": -0.85}
+  },
+  {
+    "name": "Creator coalition praises transparency",
+    "type": "influencer",
+    "description": "Mid-tier creators praise clear rules and publish side-by-side ROI calculators.",
+    "probability": 0.30,
+    "magnitude": 0.50,
+    "impact": {"price_sens": 0.20, "tech_savvy": 0.45, "risk_tol": 0.30, "loyalty": 0.40, "influence": 0.65, "media_exposure": 0.50}
+  },
+  {
+    "name": "Regulator issues formal pricing inquiry",
+    "type": "regulator",
+    "description": "Consumer watchdog opens a public review into fee disclosures and fairness.",
+    "probability": 0.25,
+    "magnitude": 0.70,
+    "impact": {"price_sens": -0.45, "tech_savvy": -0.10, "risk_tol": -0.75, "loyalty": -0.40, "influence": -0.30, "media_exposure": -0.65}
+  },
+  {
+    "name": "Regulator clears policy as compliant",
+    "type": "regulator",
+    "description": "Industry oversight body states the pricing structure meets disclosure rules.",
+    "probability": 0.35,
+    "magnitude": 0.45,
+    "impact": {"price_sens": 0.10, "tech_savvy": 0.20, "risk_tol": 0.65, "loyalty": 0.35, "influence": 0.15, "media_exposure": 0.30}
+  },
+  {
+    "name": "Regulator mandates 30-day opt-out notice",
+    "type": "regulator",
+    "description": "Compliance directive forces extra grace period and prominent cancellation links.",
+    "probability": 0.30,
+    "magnitude": 0.50,
+    "impact": {"price_sens": 0.20, "tech_savvy": 0.15, "risk_tol": -0.35, "loyalty": 0.10, "influence": -0.15, "media_exposure": -0.30}
+  },
+  {
+    "name": "Data privacy audit sparks compliance fear",
+    "type": "regulator",
+    "description": "A draft rule raises questions about account verification and retention.",
+    "probability": 0.20,
+    "magnitude": 0.65,
+    "impact": {"price_sens": -0.15, "tech_savvy": -0.35, "risk_tol": -0.80, "loyalty": -0.35, "influence": -0.25, "media_exposure": -0.50}
+  },
+  {
+    "name": "Viral rumor claims double-billing bug",
+    "type": "rumor",
+    "description": "Unverified screenshots circulate claiming users were charged twice automatically.",
+    "probability": 0.30,
+    "magnitude": 0.70,
+    "impact": {"price_sens": -0.60, "tech_savvy": -0.30, "risk_tol": -0.75, "loyalty": -0.45, "influence": -0.45, "media_exposure": -0.65}
+  },
+  {
+    "name": "Rumor predicts steep follow-up hike",
+    "type": "rumor",
+    "description": "Forum posts claim a second pricing tier increase is already planned next quarter.",
+    "probability": 0.35,
+    "magnitude": 0.60,
+    "impact": {"price_sens": -0.75, "tech_savvy": -0.15, "risk_tol": -0.45, "loyalty": -0.55, "influence": -0.35, "media_exposure": -0.45}
+  },
+  {
+    "name": "Rumor spreads of secret VIP perks",
+    "type": "rumor",
+    "description": "Word spreads that active users unlock bonus credits and priority queues.",
+    "probability": 0.25,
+    "magnitude": 0.45,
+    "impact": {"price_sens": 0.30, "tech_savvy": 0.40, "risk_tol": 0.20, "loyalty": 0.50, "influence": 0.35, "media_exposure": 0.30}
+  },
+  {
+    "name": "Fake policy screenshot goes viral",
+    "type": "rumor",
+    "description": "Edited terms screenshot falsely claims penalties for inactive accounts.",
+    "probability": 0.25,
+    "magnitude": 0.65,
+    "impact": {"price_sens": -0.50, "tech_savvy": -0.20, "risk_tol": -0.65, "loyalty": -0.40, "influence": -0.45, "media_exposure": -0.70}
+  },
+  {
+    "name": "Early adopters praise faster rollout",
+    "type": "early_adopter",
+    "description": "Beta and power users report noticeably lower latency and fewer spam accounts.",
+    "probability": 0.40,
+    "magnitude": 0.55,
+    "impact": {"price_sens": 0.10, "tech_savvy": 0.80, "risk_tol": 0.45, "loyalty": 0.40, "influence": 0.50, "media_exposure": 0.35}
+  },
+  {
+    "name": "Early adopters build workaround scripts",
+    "type": "early_adopter",
+    "description": "Tech-savvy users publish guides to split transactions and bypass thresholds.",
+    "probability": 0.35,
+    "magnitude": 0.50,
+    "impact": {"price_sens": -0.35, "tech_savvy": 0.40, "risk_tol": 0.15, "loyalty": -0.30, "influence": -0.25, "media_exposure": -0.20}
+  },
+  {
+    "name": "Developer community endorses new API tier",
+    "type": "early_adopter",
+    "description": "Builders praise predictable SLAs and clean pricing tiers in community threads.",
+    "probability": 0.30,
+    "magnitude": 0.55,
+    "impact": {"price_sens": 0.20, "tech_savvy": 0.75, "risk_tol": 0.45, "loyalty": 0.45, "influence": 0.55, "media_exposure": 0.30}
+  },
+  {
+    "name": "Power users criticize missing grandfather clause",
+    "type": "early_adopter",
+    "description": "Longtime supporters express disappointment that early signups got no grace period.",
+    "probability": 0.35,
+    "magnitude": 0.65,
+    "impact": {"price_sens": -0.45, "tech_savvy": -0.35, "risk_tol": -0.20, "loyalty": -0.75, "influence": -0.50, "media_exposure": -0.40}
+  },
+  {
+    "name": "Support queue spikes into 48-hour outage",
+    "type": "internal",
+    "description": "Billing migration errors overload customer support and delay refunds.",
+    "probability": 0.25,
+    "magnitude": 0.80,
+    "impact": {"price_sens": -0.50, "tech_savvy": -0.45, "risk_tol": -0.70, "loyalty": -0.70, "influence": -0.45, "media_exposure": -0.60}
+  },
+  {
+    "name": "Company launches loyalty reward bonus",
+    "type": "internal",
+    "description": "Existing members receive automatic cashback credits and fee waivers for 6 months.",
+    "probability": 0.40,
+    "magnitude": 0.65,
+    "impact": {"price_sens": 0.65, "tech_savvy": 0.25, "risk_tol": 0.30, "loyalty": 0.85, "influence": 0.40, "media_exposure": 0.45}
+  },
+  {
+    "name": "Clear FAQ and savings calculator ships",
+    "type": "internal",
+    "description": "In-app banner shows most users stay unaffected under the exemption threshold.",
+    "probability": 0.45,
+    "magnitude": 0.50,
+    "impact": {"price_sens": 0.45, "tech_savvy": 0.35, "risk_tol": 0.45, "loyalty": 0.40, "influence": 0.25, "media_exposure": 0.40}
+  },
+  {
+    "name": "Checkout UI glitches during rollout",
+    "type": "internal",
+    "description": "Confusing prompts double-confirm payments and frustrate everyday users.",
+    "probability": 0.25,
+    "magnitude": 0.60,
+    "impact": {"price_sens": -0.30, "tech_savvy": -0.55, "risk_tol": -0.60, "loyalty": -0.45, "influence": -0.30, "media_exposure": -0.35}
+  },
+  {
+    "name": "Proactive grandfathering for 1-year members",
+    "type": "internal",
+    "description": "Long-tenured users keep legacy pricing automatically with one-tap confirmation.",
+    "probability": 0.35,
+    "magnitude": 0.65,
+    "impact": {"price_sens": 0.55, "tech_savvy": 0.20, "risk_tol": 0.40, "loyalty": 0.85, "influence": 0.45, "media_exposure": 0.50}
+  }
+]
