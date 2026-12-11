@@ -71,6 +71,16 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    if args.command == "backtest":
+        from swarmfork.validate.backtest import run_backtest
+
+        summary = run_backtest()
+        print(
+            f"backtest mode={summary['mode']} hits={summary['full_hits']}/{summary['n_cases']} "
+            f"(flat={summary['flat_hits']}/{summary['n_cases']})"
+        )
+        return 0
+
     print(
         f"Subcommand '{args.command}' is not implemented yet (scheduled for P4).",
         file=sys.stderr,
