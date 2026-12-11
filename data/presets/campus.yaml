@@ -1,0 +1,27 @@
+name: campus
+display_name: Campus Gen-Z
+assumption: true
+note: Segment mixes and Beta parameters are documented assumptions, not empirical measurements.
+initial_stance:
+  mean: 0.25
+  std: 0.28
+traits:
+  price_sens: { alpha: 5.0, beta: 1.5 }
+  tech_savvy: { alpha: 4.2, beta: 1.8 }
+  risk_tol: { alpha: 3.4, beta: 2.6 }
+  loyalty: { alpha: 1.8, beta: 3.5 }
+  influence: { alpha: 2.4, beta: 3.4 }
+  media_exposure: { alpha: 5.0, beta: 1.4 }
+segments:
+  - name: students
+    weight: 0.55
+    age_band: "18-22"
+    trait_shifts: { price_sens: 0.10, media_exposure: 0.08 }
+  - name: hostel_influencers
+    weight: 0.20
+    age_band: "19-23"
+    trait_shifts: { influence: 0.22, media_exposure: 0.14 }
+  - name: part_time_earners
+    weight: 0.25
+    age_band: "20-25"
+    trait_shifts: { price_sens: 0.14, risk_tol: -0.08 }

@@ -1,0 +1,31 @@
+name: enterprise
+display_name: Enterprise Buyers
+assumption: true
+note: Segment mixes and Beta parameters are documented assumptions, not empirical measurements.
+initial_stance:
+  mean: 0.30
+  std: 0.22
+traits:
+  price_sens: { alpha: 2.0, beta: 4.0 }
+  tech_savvy: { alpha: 3.2, beta: 2.2 }
+  risk_tol: { alpha: 1.6, beta: 4.2 }
+  loyalty: { alpha: 4.5, beta: 1.8 }
+  influence: { alpha: 2.2, beta: 3.6 }
+  media_exposure: { alpha: 2.5, beta: 3.2 }
+segments:
+  - name: ops_manager
+    weight: 0.40
+    age_band: "32-48"
+    trait_shifts: { loyalty: 0.10, risk_tol: -0.08 }
+  - name: security_reviewer
+    weight: 0.25
+    age_band: "30-50"
+    trait_shifts: { risk_tol: -0.15, tech_savvy: 0.10 }
+  - name: procurement_lead
+    weight: 0.20
+    age_band: "35-55"
+    trait_shifts: { price_sens: 0.14, loyalty: 0.05 }
+  - name: vp_sponsor
+    weight: 0.15
+    age_band: "38-58"
+    trait_shifts: { influence: 0.22, media_exposure: 0.08 }

@@ -1,0 +1,31 @@
+name: tech
+display_name: Tech Consumers
+assumption: true
+note: Segment mixes and Beta parameters are documented assumptions, not empirical measurements.
+initial_stance:
+  mean: 0.30
+  std: 0.25
+traits:
+  price_sens: { alpha: 3.0, beta: 2.5 }
+  tech_savvy: { alpha: 4.5, beta: 1.8 }
+  risk_tol: { alpha: 3.2, beta: 2.4 }
+  loyalty: { alpha: 2.6, beta: 2.8 }
+  influence: { alpha: 2.0, beta: 4.0 }
+  media_exposure: { alpha: 4.0, beta: 2.0 }
+segments:
+  - name: early_adopter
+    weight: 0.25
+    age_band: "22-34"
+    trait_shifts: { tech_savvy: 0.12, risk_tol: 0.10, loyalty: -0.05 }
+  - name: everyday_prosumer
+    weight: 0.40
+    age_band: "25-44"
+    trait_shifts: { loyalty: 0.06, price_sens: 0.04 }
+  - name: bargain_switcher
+    weight: 0.20
+    age_band: "18-35"
+    trait_shifts: { price_sens: 0.16, loyalty: -0.12 }
+  - name: power_creator
+    weight: 0.15
+    age_band: "20-36"
+    trait_shifts: { influence: 0.20, media_exposure: 0.12 }
