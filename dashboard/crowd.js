@@ -32,7 +32,7 @@ window.SwarmCrowd = (() => {
     ];
   }
 
-  function drawFrame(canvas, stances) {
+  function drawFrame(canvas, stances, ripplePhase = 0) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -42,6 +42,15 @@ window.SwarmCrowd = (() => {
       const p = personasRef[i];
       const [cx, cy] = mapCoords(canvas, p.xy || [0, 0]);
       const s = stances[i] !== undefined ? stances[i] : p.initial_stance || 0;
+
+      // Tier-3 viral ripple ring when a top-5% influencer flips negative during transition.
+      if (p.is_influencer && s < -0.2 && ripplePhase > 0 && ripplePhase < 1) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 6 + ripplePhase * 14, 0, Math.PI * 2);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(239, 68, 68, ${(1 - ripplePhase) * 0.7})`;
+        ctx.stroke();
+      }
 
       ctx.beginPath();
       const radius = p.is_influencer ? 5.2 : 3.5;
@@ -112,7 +121,7 @@ window.SwarmCrowd = (() => {
       const t = Math.min(1, (now - startTime) / duration);
       const interp = startStances.map((v, i) => v + (targetStances[i] - v) * t);
       currentStances = interp;
-      drawFrame(canvas, interp);
+      drawFrame(canvas, interp, t);
       if (t < 1) {
         animHandle = requestAnimationFrame(step);
       }
