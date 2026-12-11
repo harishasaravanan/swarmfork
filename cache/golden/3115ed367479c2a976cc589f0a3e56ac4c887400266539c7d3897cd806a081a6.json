@@ -1,0 +1,8 @@
+{
+  "cost_usd": 0.0,
+  "model": "",
+  "schema_name": "event",
+  "text": "[{\"name\": \"Power users defend reliability gains\", \"type\": \"influencer\", \"description\": \"Respected domain voices endorse the change as fairer than ad-driven models.\", \"probability\": 0.352941, \"magnitude\": 0.55, \"impact\": {\"price_sens\": 0.15, \"tech_savvy\": 0.6, \"risk_tol\": 0.35, \"loyalty\": 0.45, \"influence\": 0.75, \"media_exposure\": 0.45}}, {\"name\": \"Developer community endorses new API tier\", \"type\": \"early_adopter\", \"description\": \"Builders praise predictable SLAs and clean pricing tiers in community threads.\", \"probability\": 0.352941, \"magnitude\": 0.55, \"impact\": {\"price_sens\": 0.2, \"tech_savvy\": 0.75, \"risk_tol\": 0.45, \"loyalty\": 0.45, \"influence\": 0.55, \"media_exposure\": 0.3}}, {\"name\": \"Support queue spikes into 48-hour outage\", \"type\": \"internal\", \"description\": \"Billing migration errors overload customer support and delay refunds.\", \"probability\": 0.294118, \"magnitude\": 0.8, \"impact\": {\"price_sens\": -0.5, \"tech_savvy\": -0.45, \"risk_tol\": -0.7, \"loyalty\": -0.7, \"influence\": -0.45, \"media_exposure\": -0.6}}]",
+  "tokens_in": 120,
+  "tokens_out": 180
+}

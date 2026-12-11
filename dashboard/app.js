@@ -3,8 +3,24 @@
 (() => {
   const DEFAULT_STATIC_BUNDLES = [
     {
+      name: "golden_upi_99.json (replay + Auto-Win)",
+      url: "../results/bundles/golden_upi_99.json",
+    },
+    {
       name: "tech_charge_rs_99_month_for_upi_transfers.json",
       url: "../results/bundles/tech_charge_rs_99_month_for_upi_transfers.json",
+    },
+    {
+      name: "campus_hostel_wifi_curfew.json",
+      url: "../results/bundles/campus_hostel_wifi_curfew.json",
+    },
+    {
+      name: "enterprise_seat_price_hike.json",
+      url: "../results/bundles/enterprise_seat_price_hike.json",
+    },
+    {
+      name: "tech_free_tier_student_waiver.json",
+      url: "../results/bundles/tech_free_tier_student_waiver.json",
     },
   ];
 

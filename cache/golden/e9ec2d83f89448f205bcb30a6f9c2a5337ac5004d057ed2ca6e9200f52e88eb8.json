@@ -1,0 +1,8 @@
+{
+  "cost_usd": 0.0,
+  "model": "",
+  "schema_name": "event",
+  "text": "[{\"name\": \"Business press praises unit economics\", \"type\": \"media\", \"description\": \"Trade outlets argue the move funds reliability and long-term platform health.\", \"probability\": 0.315789, \"magnitude\": 0.45, \"impact\": {\"price_sens\": 0.1, \"tech_savvy\": 0.35, \"risk_tol\": 0.4, \"loyalty\": 0.35, \"influence\": 0.2, \"media_exposure\": 0.55}}, {\"name\": \"Power users criticize missing grandfather clause\", \"type\": \"early_adopter\", \"description\": \"Longtime supporters express disappointment that early signups got no grace period.\", \"probability\": 0.368421, \"magnitude\": 0.65, \"impact\": {\"price_sens\": -0.45, \"tech_savvy\": -0.35, \"risk_tol\": -0.2, \"loyalty\": -0.75, \"influence\": -0.5, \"media_exposure\": -0.4}}, {\"name\": \"Creator coalition praises transparency\", \"type\": \"influencer\", \"description\": \"Mid-tier creators praise clear rules and publish side-by-side ROI calculators.\", \"probability\": 0.31579, \"magnitude\": 0.5, \"impact\": {\"price_sens\": 0.2, \"tech_savvy\": 0.45, \"risk_tol\": 0.3, \"loyalty\": 0.4, \"influence\": 0.65, \"media_exposure\": 0.5}}]",
+  "tokens_in": 120,
+  "tokens_out": 180
+}

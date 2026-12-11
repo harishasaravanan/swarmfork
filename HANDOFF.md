@@ -1,41 +1,40 @@
 # HANDOFF.md
 
 ## 1. Status
-- **Phase:** P4 (Auto-Win, Backtest, Sensitivity, Ablation) — **Gate G4 PASSED**
-- **Last gate passed:** G4 (Auto-Win, `S-freeze` backtest, 100-run sensitivity, Ablation A1–A3, 60 tests green)
-- **Last task done:** T4.5 (Ablation A1–A3 + Gate G4 docs)
-- **Date and time:** 2026-12-11T16:21Z
+- **Phase:** P5 (Cache, Presets, Replay, Bundles) — **Gate G5 PASSED (Features Frozen)**
+- **Last gate passed:** G5 (`make demo-replay`, 5 curated bundles, `make results`, and `test_output_guarantee.py` all green; 63 tests passing)
+- **Last task done:** T5.1–T5.4 (Golden replay cache, 5 Auto-Win bundles, degrade-ladder E2E tests, `make results`, Gate G5 docs)
+- **Date and time:** 2026-12-11T16:26Z
 
 ## 2. Next 3 tasks
-1. **T5.1** — Record golden run (`runs/golden/`), populate `cache/golden/` via stubbed deterministic `record` mode so `make demo-replay` runs offline with `mode=replay`.
-2. **T5.2** — Generate and save 5 demo bundles under `results/bundles/` (`tech`, `campus`, `enterprise` + judge-style moves, with Auto-Win precomputed).
-3. **T5.3–T5.4** — Implement `tests/e2e/test_output_guarantee.py` (degrade ladder rung-by-rung + output guarantee) and wire `make results`, then write `docs/learn/G5_replay_and_resilience.md`, tag `G5`, and push.
+1. **T6.1** — Final polish pass: inspect all plots, dashboard, and code hygiene (`ruff`, `pytest`).
+2. **T6.2** — Write `docs/video_script.md` (90 s and 3 min demo script per `MASTER_PROMPT.md` override, skipping actual video recording).
+3. **T6.3** — Write comprehensive `README.md` (<15 min clean-clone quickstart), `docs/qa_sheet.md`, run two end-to-end rehearsals (`make doctor`, `make test`, `make demo-replay`, `make results`), write `docs/learn/G6_ship_and_polish.md`, update `HANDOFF.md`, tag `G6` + `v1.0-submit`, and push.
 
 ## 3. How to run
 - **Setup:** `python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"`
 - **Doctor / Lint / Test:** `make doctor`, `make lint`, `make test`
-- **Run CLI:** `make run` (add `--autowin` to include Auto-Win variant)
-- **Validation:** `make backtest`, `make sensitivity`
-- **Dashboard:** `make demo-static` (`http://localhost:8000/dashboard/`) or `make serve` (`http://localhost:8000/`)
+- **Run CLI:** `make run` (or `make demo-replay` for offline `mode=replay`)
+- **Regenerate all results:** `make results`
+- **Static Dashboard:** `make demo-static` (`http://localhost:8000/dashboard/`)
+- **FastAPI + Dashboard:** `make serve` (`http://localhost:8000/`)
 
 ## 4. File map
-- `swarmfork/decision/autowin.py` — Clamped (`<= 0.5`) Auto-Win rewriter + 3 scripted templates.
-- `swarmfork/validate/{backtest,sensitivity,ablation}.py` — Backtest, 100-run sensitivity sweep, and A1–A3 ablations.
-- `results/{backtest,backtest_protocol,sensitivity}.{md,json}`, `results/ablation_{a1,a2_a3}.csv`, `results/figures/{trait_histograms,sensitivity,ablation_a1}.png` — Generated reports & plots.
-- `data/cases/B{1,2,3}.json`, `data/baselines/B{1,2,3}.json` — Pre-registered case briefs & manual baseline files.
-- `docs/learn/G{0,1,2,3,4}_*.md`, `docs/{PIPELINE,GLOSSARY,MATH,decisions,device_checks}.md` — Docs and learning guides.
-- `tests/` — 60 passing tests.
+- `cache/golden/*.json`, `runs/golden/golden-upi-99/` — Offline replay cache and golden run.
+- `results/bundles/*.json` — 5 curated Auto-Win bundles (`484–502 KB` each).
+- `scripts/build_p5_assets.py` — Script that built `cache/golden/`, `runs/golden/`, and the 5 bundles.
+- `tests/e2e/test_output_guarantee.py` — Degrade-ladder (Rungs 1–3) and fault-injection E2E tests.
+- `docs/learn/G{0,1,2,3,4,5}_*.md` — Gate learning docs.
 
 ## 5. Decisions made
-- Frozen `S-freeze` parameters kept unchanged after `B2`/`B3` scoring (`2/3` directional consistency reported honestly).
-- Tier-3 ablations `A2` (depth 1/2/3) and `A3` (100 vs 500 personas) also implemented in `ablation.py` alongside mandatory `A1`.
+- Fixed `Makefile` `MOVE ?=` quoting so `make run` and `make demo-replay` handle multi-word moves cleanly.
+- `make demo-replay` writes to `runs/tmp/demo_replay_bundle.json` with `--autowin` so it doesn't clobber the curated `results/bundles/`.
 
 ## 6. Known issues
 - `B2` counter-case missed under `llm.mode: off` (`results/backtest.md`).
-- `demo-replay` and `test_output_guarantee.py` pending `P5`.
 
 ## 7. Open questions for the human
 - Human verification of `data/cases/*.json` primary sources (`"verified": false`) and optional single-shot LLM entries in `data/baselines/*.json`.
 
 ## 8. Resume prompt
-> Read `AGENTS.md`, `HANDOFF.md`, and `docs/SAD.md` (§4.3–§4.4, §12.4). Check `make test`, then execute Phase P5 (`T5.1` golden replay cache, `T5.2` 5 demo bundles, `T5.3` degrade ladder & `test_output_guarantee.py`, `T5.4` `make results`, Gate G5 docs, tag `G5`).
+> Read `AGENTS.md`, `HANDOFF.md`, and `docs/SAD.md` (§12.4, §12.6, §15). Execute Phase P6 (`T6.1` polish, `T6.2` `docs/video_script.md`, `T6.3` `README.md`, `docs/qa_sheet.md`, two rehearsals, `docs/learn/G6_ship_and_polish.md`), tag `G6` and `v1.0-submit`, and push.

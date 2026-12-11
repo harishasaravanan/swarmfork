@@ -1,0 +1,8 @@
+{
+  "cost_usd": 0.0,
+  "model": "",
+  "schema_name": "event",
+  "text": "[{\"name\": \"Power users criticize missing grandfather clause\", \"type\": \"early_adopter\", \"description\": \"Longtime supporters express disappointment that early signups got no grace period.\", \"probability\": 0.368421, \"magnitude\": 0.65, \"impact\": {\"price_sens\": -0.45, \"tech_savvy\": -0.35, \"risk_tol\": -0.2, \"loyalty\": -0.75, \"influence\": -0.5, \"media_exposure\": -0.4}}, {\"name\": \"Regulator clears policy as compliant\", \"type\": \"regulator\", \"description\": \"Industry oversight body states the pricing structure meets disclosure rules.\", \"probability\": 0.368421, \"magnitude\": 0.45, \"impact\": {\"price_sens\": 0.1, \"tech_savvy\": 0.2, \"risk_tol\": 0.65, \"loyalty\": 0.35, \"influence\": 0.15, \"media_exposure\": 0.3}}, {\"name\": \"Regulator issues formal pricing inquiry\", \"type\": \"regulator\", \"description\": \"Consumer watchdog opens a public review into fee disclosures and fairness.\", \"probability\": 0.263158, \"magnitude\": 0.7, \"impact\": {\"price_sens\": -0.45, \"tech_savvy\": -0.1, \"risk_tol\": -0.75, \"loyalty\": -0.4, \"influence\": -0.3, \"media_exposure\": -0.65}}]",
+  "tokens_in": 120,
+  "tokens_out": 180
+}

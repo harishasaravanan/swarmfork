@@ -1,0 +1,8 @@
+{
+  "cost_usd": 0.0,
+  "model": "",
+  "schema_name": "event",
+  "text": "[{\"name\": \"Competitor matches price hike\", \"type\": \"competitor\", \"description\": \"The top two competitors announce matching fee increases within 48 hours.\", \"probability\": 0.411765, \"magnitude\": 0.55, \"impact\": {\"price_sens\": 0.45, \"tech_savvy\": 0.1, \"risk_tol\": 0.15, \"loyalty\": 0.5, \"influence\": 0.1, \"media_exposure\": 0.15}}, {\"name\": \"Prime-time consumer segment airs complaints\", \"type\": \"media\", \"description\": \"Evening news runs a 3-minute segment featuring household budget impact.\", \"probability\": 0.294118, \"magnitude\": 0.75, \"impact\": {\"price_sens\": -0.7, \"tech_savvy\": -0.15, \"risk_tol\": -0.4, \"loyalty\": -0.35, \"influence\": -0.3, \"media_exposure\": -0.85}}, {\"name\": \"Checkout UI glitches during rollout\", \"type\": \"internal\", \"description\": \"Confusing prompts double-confirm payments and frustrate everyday users.\", \"probability\": 0.294117, \"magnitude\": 0.6, \"impact\": {\"price_sens\": -0.3, \"tech_savvy\": -0.55, \"risk_tol\": -0.6, \"loyalty\": -0.45, \"influence\": -0.3, \"media_exposure\": -0.35}}]",
+  "tokens_in": 120,
+  "tokens_out": 180
+}

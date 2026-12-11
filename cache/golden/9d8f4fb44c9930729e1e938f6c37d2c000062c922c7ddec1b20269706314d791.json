@@ -1,0 +1,8 @@
+{
+  "cost_usd": 0.0,
+  "model": "",
+  "schema_name": "event",
+  "text": "[{\"name\": \"Regulator issues formal pricing inquiry\", \"type\": \"regulator\", \"description\": \"Consumer watchdog opens a public review into fee disclosures and fairness.\", \"probability\": 0.277778, \"magnitude\": 0.7, \"impact\": {\"price_sens\": -0.45, \"tech_savvy\": -0.1, \"risk_tol\": -0.75, \"loyalty\": -0.4, \"influence\": -0.3, \"media_exposure\": -0.65}}, {\"name\": \"Early adopters praise faster rollout\", \"type\": \"early_adopter\", \"description\": \"Beta and power users report noticeably lower latency and fewer spam accounts.\", \"probability\": 0.444444, \"magnitude\": 0.55, \"impact\": {\"price_sens\": 0.1, \"tech_savvy\": 0.8, \"risk_tol\": 0.45, \"loyalty\": 0.4, \"influence\": 0.5, \"media_exposure\": 0.35}}, {\"name\": \"Rumor spreads of secret VIP perks\", \"type\": \"rumor\", \"description\": \"Word spreads that active users unlock bonus credits and priority queues.\", \"probability\": 0.277778, \"magnitude\": 0.45, \"impact\": {\"price_sens\": 0.3, \"tech_savvy\": 0.4, \"risk_tol\": 0.2, \"loyalty\": 0.5, \"influence\": 0.35, \"media_exposure\": 0.3}}]",
+  "tokens_in": 120,
+  "tokens_out": 180
+}

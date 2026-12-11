@@ -93,6 +93,30 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    if args.command == "results":
+        from swarmfork.crowd.layout import export_preset_backups, plot_trait_histograms
+        from swarmfork.crowd.personas import generate_personas, load_preset
+        from swarmfork.validate.ablation import run_ablation_a1, run_ablation_a2_a3
+        from swarmfork.validate.backtest import run_backtest
+        from swarmfork.validate.sensitivity import run_sensitivity
+
+        export_preset_backups()
+        preset_map = {
+            name: generate_personas(load_preset(name), n=500, seed=42)
+            for name in ("tech", "campus", "enterprise")
+        }
+        plot_trait_histograms(preset_map)
+        bt = run_backtest()
+        sens = run_sensitivity()
+        a1 = run_ablation_a1()
+        a23 = run_ablation_a2_a3()
+        print(
+            f"results regenerated: backtest={bt['full_hits']}/{bt['n_cases']} "
+            f"sensitivity_dir={sens['direction_stability_pct']}% "
+            f"ablation_a1_rows={len(a1['rows'])} a2_a3_rows={len(a23)}"
+        )
+        return 0
+
     print(
         f"Subcommand '{args.command}' is not implemented yet (scheduled for P4).",
         file=sys.stderr,

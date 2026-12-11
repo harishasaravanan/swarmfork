@@ -30,10 +30,12 @@ This living document tracks the actual data flow and shapes across SwarmFork. St
         +---> FastAPI + WS (/api/run, /api/autowin, /ws/{id}, /api/bundles) [implemented G3/G4]
         +---> Zero-CDN Dashboard (D3 tree + 500-dot Canvas + Persona Card) [implemented G3]
         |
-        +---> Validation Harness [implemented G4]
+        +---> Validation Harness & P5 Regeneration [implemented G4/G5]
                 backtest.py (B1-B3 under S-freeze) -> results/backtest.{md,json}
                 sensitivity.py (N=100)            -> results/sensitivity.{md,json} + sensitivity.png
-                ablation.py (A1-A3)               -> results/ablation_a1.csv + ablation_a1.png
+                ablation.py (A1-A3)               -> results/ablation_{a1,a2_a3}.csv + ablation_a1.png
+                cache/golden/ + runs/golden/      -> make demo-replay (mode=replay, offline)
+                make results                      -> regenerates all backups, tables, and plots
 ```
 
 ## Implemented Shapes (through Gate G4)

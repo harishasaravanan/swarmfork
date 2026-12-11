@@ -1,0 +1,8 @@
+{
+  "cost_usd": 0.0,
+  "model": "",
+  "schema_name": "event",
+  "text": "[{\"name\": \"Proactive grandfathering for 1-year members\", \"type\": \"internal\", \"description\": \"Long-tenured users keep legacy pricing automatically with one-tap confirmation.\", \"probability\": 0.318182, \"magnitude\": 0.65, \"impact\": {\"price_sens\": 0.55, \"tech_savvy\": 0.2, \"risk_tol\": 0.4, \"loyalty\": 0.85, \"influence\": 0.45, \"media_exposure\": 0.5}}, {\"name\": \"Competitor launches zero-fee rival tier\", \"type\": \"competitor\", \"description\": \"A major rival removes transfer and base fees for 90 days to poach angry users.\", \"probability\": 0.363636, \"magnitude\": 0.75, \"impact\": {\"price_sens\": -0.85, \"tech_savvy\": -0.1, \"risk_tol\": -0.15, \"loyalty\": -0.55, \"influence\": -0.25, \"media_exposure\": -0.4}}, {\"name\": \"Consumer media publishes critical expose\", \"type\": \"media\", \"description\": \"National tech press highlights hidden user costs and frustrated customer quotes.\", \"probability\": 0.318182, \"magnitude\": 0.7, \"impact\": {\"price_sens\": -0.55, \"tech_savvy\": -0.2, \"risk_tol\": -0.45, \"loyalty\": -0.4, \"influence\": -0.35, \"media_exposure\": -0.8}}]",
+  "tokens_in": 120,
+  "tokens_out": 180
+}

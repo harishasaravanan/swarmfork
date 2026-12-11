@@ -1,0 +1,8 @@
+{
+  "cost_usd": 0.0,
+  "model": "",
+  "schema_name": "event",
+  "text": "[{\"name\": \"Clear FAQ and savings calculator ships\", \"type\": \"internal\", \"description\": \"In-app banner shows most users stay unaffected under the exemption threshold.\", \"probability\": 0.45, \"magnitude\": 0.5, \"impact\": {\"price_sens\": 0.45, \"tech_savvy\": 0.35, \"risk_tol\": 0.45, \"loyalty\": 0.4, \"influence\": 0.25, \"media_exposure\": 0.4}}, {\"name\": \"Comparison review ranks value #1\", \"type\": \"media\", \"description\": \"An independent benchmark ranks total quality above lower-cost alternatives.\", \"probability\": 0.3, \"magnitude\": 0.5, \"impact\": {\"price_sens\": 0.25, \"tech_savvy\": 0.55, \"risk_tol\": 0.35, \"loyalty\": 0.4, \"influence\": 0.3, \"media_exposure\": 0.6}}, {\"name\": \"Regulator issues formal pricing inquiry\", \"type\": \"regulator\", \"description\": \"Consumer watchdog opens a public review into fee disclosures and fairness.\", \"probability\": 0.25, \"magnitude\": 0.7, \"impact\": {\"price_sens\": -0.45, \"tech_savvy\": -0.1, \"risk_tol\": -0.75, \"loyalty\": -0.4, \"influence\": -0.3, \"media_exposure\": -0.65}}]",
+  "tokens_in": 120,
+  "tokens_out": 180
+}
