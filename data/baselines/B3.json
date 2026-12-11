@@ -1,0 +1,9 @@
+{
+  "case_id": "B3",
+  "system": "single_shot_llm",
+  "mode": "manual",
+  "prompt": "Based only on this anonymized brief, predict whether net subscriber direction is positive or negative and explain briefly: 'Three major Indian mobile operators raise prepaid tariffs by about 11-25% within days of each other; one state-owned operator does not'",
+  "answer": null,
+  "predicted_direction": null,
+  "notes": "Paste a free chat LLM response into 'answer' and set 'predicted_direction' ('positive'|'negative') manually. Reported as 'not run' until filled."
+}

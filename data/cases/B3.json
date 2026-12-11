@@ -1,0 +1,35 @@
+{
+  "case_id": "B3",
+  "role": "test",
+  "verified": false,
+  "authored_by": "coding agent",
+  "contamination_note": "Brief is anonymized per SAD §7.9, but author may have prior knowledge of public historical outcome.",
+  "brief": "Three major Indian mobile operators raise prepaid tariffs by about 11-25% within days of each other; one state-owned operator does not",
+  "known_direction": "negative",
+  "known_outcome_summary": "Private operators lose subscribers; the state-owned operator gains",
+  "source_note": "UNVERIFIED - primary source citations pending human verification (SAD §13.4 O7)",
+  "preset": "campus",
+  "launch_event": {
+    "name": "11-25% prepaid tariff hike with flat state rival",
+    "type": "internal",
+    "description": "Three major mobile operators raise prepaid tariffs 11-25% while a state rival holds flat.",
+    "probability": 1.0,
+    "magnitude": 0.75,
+    "impact": {
+      "price_sens": -0.85,
+      "tech_savvy": -0.10,
+      "risk_tol": -0.20,
+      "loyalty": -0.55,
+      "influence": -0.30,
+      "media_exposure": -0.50
+    }
+  },
+  "trait_reasons": {
+    "price_sens": "11-25% prepaid tariff jump hurts price-sensitive users when a non-hiking rival exists.",
+    "tech_savvy": "Number porting and dual-SIM switching are straightforward for everyday mobile users.",
+    "risk_tol": "Tariff increase nudges cautious users to try the state-owned carrier.",
+    "loyalty": "Coordinated hike erodes operator loyalty given a flat-priced alternative.",
+    "influence": "Consumer chatter highlights the non-hiking state operator as a cheaper fallback.",
+    "media_exposure": "Simultaneous telecom tariff hikes draw broad consumer media scrutiny."
+  }
+}

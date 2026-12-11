@@ -1,0 +1,35 @@
+{
+  "case_id": "B2",
+  "role": "test",
+  "verified": false,
+  "authored_by": "coding agent",
+  "contamination_note": "Brief is anonymized per SAD §7.9, but author may have prior knowledge of public historical outcome.",
+  "brief": "A large streaming company restricts password sharing and adds paid extra-member plans, amid heavy online backlash",
+  "known_direction": "positive",
+  "known_outcome_summary": "Online anger, but net subscriber growth afterward",
+  "source_note": "UNVERIFIED - primary source citations pending human verification (SAD §13.4 O7)",
+  "preset": "tech",
+  "launch_event": {
+    "name": "Password-sharing restriction with paid extra-member tier",
+    "type": "internal",
+    "description": "Enforces household sharing limits while offering lower-cost paid extra-member slots.",
+    "probability": 1.0,
+    "magnitude": 0.65,
+    "impact": {
+      "price_sens": -0.35,
+      "tech_savvy": 0.25,
+      "risk_tol": 0.15,
+      "loyalty": 0.30,
+      "influence": -0.25,
+      "media_exposure": -0.45
+    }
+  },
+  "trait_reasons": {
+    "price_sens": "Paid extra-member fee adds friction for borrowers but remains cheaper than a full account.",
+    "tech_savvy": "Tech-savvy households adapt smoothly to profile-transfer and extra-member flows.",
+    "risk_tol": "Primary paying subscribers retain core access with low perceived disruption.",
+    "loyalty": "Habitual paying subscribers remain loyal despite complaints from non-paying sharers.",
+    "influence": "Online backlash creates visible vocal criticism from affected sharers.",
+    "media_exposure": "Heavy online discussion generates critical headlines around enforcement."
+  }
+}

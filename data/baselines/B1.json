@@ -1,0 +1,9 @@
+{
+  "case_id": "B1",
+  "system": "single_shot_llm",
+  "mode": "manual",
+  "prompt": "Based only on this anonymized brief, predict whether net subscriber direction is positive or negative and explain briefly: 'A streaming company raises the combined DVD + streaming price sharply and announces a split of its two services into separate brands'",
+  "answer": null,
+  "predicted_direction": null,
+  "notes": "Paste a free chat LLM response into 'answer' and set 'predicted_direction' ('positive'|'negative') manually. Reported as 'not run' until filled."
+}

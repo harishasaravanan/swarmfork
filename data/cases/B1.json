@@ -1,0 +1,35 @@
+{
+  "case_id": "B1",
+  "role": "dev",
+  "verified": false,
+  "authored_by": "coding agent",
+  "contamination_note": "Brief is anonymized per SAD §7.9, but author may have prior knowledge of public historical outcome.",
+  "brief": "A streaming company raises the combined DVD + streaming price sharply and announces a split of its two services into separate brands",
+  "known_direction": "negative",
+  "known_outcome_summary": "Strong backlash; large subscriber loss and a sharp stock drop",
+  "source_note": "UNVERIFIED - primary source citations pending human verification (SAD §13.4 O7)",
+  "preset": "tech",
+  "launch_event": {
+    "name": "Sharp combined price hike plus service split",
+    "type": "internal",
+    "description": "Raises combined bundle price sharply and splits DVD and streaming into two brands.",
+    "probability": 1.0,
+    "magnitude": 0.85,
+    "impact": {
+      "price_sens": -0.90,
+      "tech_savvy": -0.35,
+      "risk_tol": -0.40,
+      "loyalty": -0.75,
+      "influence": -0.50,
+      "media_exposure": -0.65
+    }
+  },
+  "trait_reasons": {
+    "price_sens": "Sharp combined price hike hits price-sensitive subscribers hardest.",
+    "tech_savvy": "Splitting into two separate services and workflows frustrates tech-savvy users.",
+    "risk_tol": "Abrupt structural split creates uncertainty about service continuity.",
+    "loyalty": "Breaking a long-standing bundle erodes goodwill among loyal customers.",
+    "influence": "Vocal subscribers and critics amplify dissatisfaction publicly.",
+    "media_exposure": "High-visibility price jump plus brand split draws critical press coverage."
+  }
+}
