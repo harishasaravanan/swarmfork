@@ -16,7 +16,7 @@ lint:
 	$(RUFF) check .
 
 run:
-	$(PYTHON) -m swarmfork run --move $(MOVE) --preset $(PRESET)
+	$(PYTHON) -m swarmfork run --move "$(MOVE)" --preset $(PRESET)
 
 serve:
 	@echo "Serving SwarmFork API + Dashboard at http://localhost:8000"
@@ -27,7 +27,7 @@ demo-static:
 	$(PYTHON) -m http.server 8000
 
 demo-replay:
-	$(PYTHON) -m swarmfork run --move $(MOVE) --preset $(PRESET) --mode replay
+	$(PYTHON) -m swarmfork run --move "$(MOVE)" --preset $(PRESET) --mode replay
 
 backtest:
 	$(PYTHON) -m swarmfork backtest

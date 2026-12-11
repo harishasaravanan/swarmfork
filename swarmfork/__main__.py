@@ -25,6 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--seed", type=int, default=None, help="Random seed")
     run_p.add_argument("--out", default=None, help="Optional output bundle JSON path")
     run_p.add_argument("--runs-dir", default=None, help="Optional runs directory")
+    run_p.add_argument("--autowin", action="store_true", help="Also run Auto-Win variant")
 
     sub.add_parser("backtest", help="Run backtest cases B1-B3")
     sub.add_parser("sensitivity", help="Run sensitivity sweep")
@@ -50,6 +51,17 @@ def main(argv: list[str] | None = None) -> int:
             bundle_out=Path(args.out) if args.out else None,
             runs_dir=Path(args.runs_dir) if args.runs_dir else None,
         )
+        if args.autowin:
+            import json
+
+            from swarmfork.decision.autowin import apply_autowin
+
+            bundle = apply_autowin(bundle)
+            if args.out:
+                Path(args.out).write_text(
+                    json.dumps(bundle, separators=(",", ":")),
+                    encoding="utf-8",
+                )
         pm = bundle["plan_metrics"]
         print(
             f"run_id={bundle['run_id']} mode={bundle['mode']} "
