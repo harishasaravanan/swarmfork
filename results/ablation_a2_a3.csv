@@ -1,0 +1,5 @@
+ablation,personas,depth,nodes,mode,expected_value,worst_case,p_disaster
+A2_depth,500,1,4,template,0.532722,0.297,0.0
+A2_depth,500,2,13,template,0.404593,-0.074,0.0
+A2_depth,500,3,40,template,0.314415,-0.481,0.119472
+A3_personas,100,3,40,template,0.389028,-0.355,0.0

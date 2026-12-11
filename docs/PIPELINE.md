@@ -22,22 +22,22 @@ This living document tracks the actual data flow and shapes across SwarmFork. St
   compute_plan_metrics(nodes, personas) [implemented G2]
         |  {expected_value, worst_case, worst_path, p_disaster, top_objections}
         |
-        +---> Auto-Win (shock_dampening <= 0.5) [planned P4]
+        +---> apply_autowin(bundle) [implemented G4]
+        |       shock_dampening <= 0.5, fixed_children replay -> autowin.plan_metrics + delta
         v
   EventBus -> events.jsonl -> bundle.json + results/bundles/*.json [implemented G2]
         |
-        +---> FastAPI + WS (/api/run, /ws/{id}, /api/bundles) [implemented G3]
+        +---> FastAPI + WS (/api/run, /api/autowin, /ws/{id}, /api/bundles) [implemented G3/G4]
+        +---> Zero-CDN Dashboard (D3 tree + 500-dot Canvas + Persona Card) [implemented G3]
         |
-        v
-  Zero-CDN Dashboard (D3 tree + 500-dot Canvas + Persona Card) [implemented G3]
-    works via FastAPI (`make serve`) OR static bundle (`make demo-static`)
+        +---> Validation Harness [implemented G4]
+                backtest.py (B1-B3 under S-freeze) -> results/backtest.{md,json}
+                sensitivity.py (N=100)            -> results/sensitivity.{md,json} + sensitivity.png
+                ablation.py (A1-A3)               -> results/ablation_a1.csv + ablation_a1.png
 ```
 
-## Implemented Shapes (through Gate G3)
-- **FastAPI endpoints (`swarmfork/orchestrator/api.py`)**:
-  - `POST /api/run` `{move, preset, depth, mode, seed}` -> `{run_id}`
-  - `GET /api/run/{run_id}` -> full bundle JSON (`bundle.schema.json`)
-  - `GET /api/node/{run_id}/{node_id}` -> `{id, parent_id, depth, event, path_probability, metrics, state[500]}`
-  - `POST /api/persona/voice` `{run, node, persona_id}` -> `{persona_id, node_id, stance, text, mode, degraded}`
-  - `GET /api/bundles` -> `{bundles: [{name, url, size_bytes}]}`
-  - `WS /ws/{run_id}` -> stream of `{type, ts, run_id, payload}`
+## Implemented Shapes (through Gate G4)
+- **`bundle["autowin"]`**: `{revised_plan_text, launch_impact, shock_dampening (<=0.5), rationale, mode, degraded, nodes[40], plan_metrics, delta {expected_value, worst_case, p_disaster}, note}`.
+- **`results/backtest.json`**: `{mode, prereg_commit, full_hits, flat_hits, n_cases, rows[3]}`.
+- **`results/sensitivity.json`**: `{mode, move, preset, n_runs: 100, direction_stability_pct, top_plan_stability_pct, mean_kendall_tau, expected_values[100], figure}`.
+- **`results/ablation_a1.csv`**: 9 rows (`3 cases x 3 systems`: `single_shot_llm`, `flat_crowd`, `full_swarmfork`).

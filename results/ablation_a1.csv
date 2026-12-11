@@ -1,0 +1,10 @@
+case_id,system,mode,known_direction,predicted_direction,match,score_delta_net_loyalty
+B1,single_shot_llm,manual,negative,not run,,
+B1,flat_crowd,template,negative,negative,1,-0.318
+B1,full_swarmfork,template,negative,negative,1,-0.564
+B2,single_shot_llm,manual,positive,not run,,
+B2,flat_crowd,template,positive,negative,0,-0.108
+B2,full_swarmfork,template,positive,negative,0,-0.244
+B3,single_shot_llm,manual,negative,not run,,
+B3,flat_crowd,template,negative,negative,1,-0.46
+B3,full_swarmfork,template,negative,negative,1,-0.714
