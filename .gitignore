@@ -3,3 +3,7 @@ __pycache__/
 .env
 cache/private/
 runs/tmp/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
