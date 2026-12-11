@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -78,6 +78,7 @@ def create_app(
             mode=req.mode,
             seed=req.seed,
             runs_dir=eff_runs,
+            bundles_dir=eff_bundles,
         )
         run_id = bundle["run_id"]
         run_store[run_id] = bundle
@@ -181,8 +182,8 @@ def create_app(
 
     if eff_dashboard.is_dir():
         @app.get("/")
-        def serve_index() -> FileResponse:
-            return FileResponse(eff_dashboard / "index.html")
+        def serve_index() -> RedirectResponse:
+            return RedirectResponse(url="/dashboard/index.html")
 
         app.mount("/dashboard", StaticFiles(directory=str(eff_dashboard)), name="dashboard")
 

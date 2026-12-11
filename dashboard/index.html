@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SwarmFork — Multiverse Crowd Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">SwarmFork</span>
+    <input id="move-input" type="text" value="Charge Rs 99/month for UPI transfers over Rs 5000" aria-label="Proposed move" />
+    <select id="preset-select" aria-label="Crowd preset">
+      <option value="tech">Tech Consumers</option>
+      <option value="campus">Campus Gen-Z</option>
+      <option value="enterprise">Enterprise Buyers</option>
+    </select>
+    <button id="run-btn" type="button">Run</button>
+    <button id="autowin-btn" class="autowin" type="button">Auto-Win</button>
+    <select id="bundle-select" aria-label="Saved bundles"></select>
+    <label class="badge" style="cursor:pointer;">
+      Load JSON <input id="bundle-file" type="file" accept=".json" style="display:none;" />
+    </label>
+    <span id="mode-badge" class="badge mode-template">mode: template</span>
+    <span id="degraded-badge" class="badge degraded hidden">degraded</span>
+    <span class="badge assumption">Assumptions: config.yaml defaults</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="explorer" type="button">Scenario Explorer</button>
+    <button class="tab-btn" data-tab="validation" type="button">Backtest &amp; Sensitivity</button>
+    <span id="status-line" class="small-note" style="margin-left:auto;align-self:center;">Loading bundle...</span>
+  </nav>
+
+  <main id="tab-explorer">
+    <section class="split">
+      <div class="card">
+        <div class="card-header">
+          <h2>Futures Tree (Click Branch to Sync Crowd)</h2>
+          <button id="toggle-tree-btn" class="secondary" type="button">Text Tree Fallback</button>
+        </div>
+        <div id="tree-container"></div>
+        <div class="legend">
+          <span><span class="dot-key" style="background:#10b981;"></span>High Value (R &ge; 0.25)</span>
+          <span><span class="dot-key" style="background:#f59e0b;"></span>Mixed (0 &le; R &lt; 0.25)</span>
+          <span><span class="dot-key" style="background:#ef4444;"></span>Negative / Disaster</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Crowd Map (PCA 2D, Click Any Dot)</h2>
+          <div>
+            <button id="toggle-variant-btn" class="secondary" type="button" disabled>Show Auto-Win Map</button>
+            <button id="toggle-dots-btn" class="secondary" type="button">200-Dot Fallback</button>
+          </div>
+        </div>
+        <canvas id="crowd-canvas"></canvas>
+        <div class="legend">
+          <span><span class="dot-key" style="background:#10b981;"></span>Approves (s &gt; 0.2)</span>
+          <span><span class="dot-key" style="background:#94a3b8;"></span>Neutral</span>
+          <span><span class="dot-key" style="background:#ef4444;"></span>Churns (s &lt; -0.4)</span>
+          <span><span class="dot-key" style="border:2px solid #facc15;"></span>Top 5% Influencer</span>
+        </div>
+        <p id="node-summary" class="small-note"></p>
+      </div>
+    </section>
+
+    <section class="metrics-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Plan Metrics (Original vs Auto-Win)</h2>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Original</th><th>Auto-Win</th><th>Delta</th></tr>
+          </thead>
+          <tbody id="metrics-body"></tbody>
+        </table>
+        <p id="autowin-note" class="small-note"></p>
+        <h3 style="font-size:0.9rem;margin:10px 0 4px;">Worst-Leaf Objections</h3>
+        <ul id="objections-list" class="small-note"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Persona Card</h2>
+        </div>
+        <div id="persona-card" class="small-note">Click any dot on the Crowd Map to inspect traits and stance trajectory.</div>
+      </div>
+    </section>
+  </main>
+
+  <main id="tab-validation" class="hidden" style="padding:16px;">
+    <section class="metrics-grid" style="padding:0;">
+      <div class="card">
+        <div class="card-header"><h2>Backtest Report (B1–B3, Frozen Parameters)</h2></div>
+        <pre id="backtest-report" class="report-box">Backtest report not generated yet (scheduled in Phase P4: make backtest).</pre>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Sensitivity Sweep</h2></div>
+        <pre id="sensitivity-report" class="report-box">Sensitivity report not generated yet (scheduled in Phase P4: make sensitivity).</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="tree.js"></script>
+  <script src="crowd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

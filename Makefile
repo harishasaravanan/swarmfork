@@ -4,7 +4,7 @@ RUFF := .venv/bin/ruff
 MOVE ?= "Charge Rs 99/month for UPI transfers over Rs 5000"
 PRESET ?= tech
 
-.PHONY: doctor test lint run demo-static demo-replay backtest sensitivity results
+.PHONY: doctor test lint run serve demo-static demo-replay backtest sensitivity results
 
 doctor:
 	$(PYTHON) -m swarmfork doctor
@@ -18,8 +18,12 @@ lint:
 run:
 	$(PYTHON) -m swarmfork run --move $(MOVE) --preset $(PRESET)
 
+serve:
+	@echo "Serving SwarmFork API + Dashboard at http://localhost:8000"
+	$(PYTHON) -m uvicorn swarmfork.orchestrator.api:app --host 127.0.0.1 --port 8000
+
 demo-static:
-	@echo "Serving SwarmFork dashboard and bundles at http://localhost:8000"
+	@echo "Serving SwarmFork static dashboard at http://localhost:8000/dashboard/"
 	$(PYTHON) -m http.server 8000
 
 demo-replay:

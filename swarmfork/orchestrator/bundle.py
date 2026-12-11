@@ -204,6 +204,7 @@ def run_simulation(
     seed: int | None = None,
     run_id: str | None = None,
     runs_dir: Path | None = None,
+    bundles_dir: Path | None = None,
     bundle_out: Path | None = None,
     include_edges: bool = True,
     adapter: LLMAdapter | None = None,
@@ -367,7 +368,8 @@ def run_simulation(
     if bundle_out is not None:
         target_bundle = bundle_out
     else:
-        target_bundle = ROOT / "results" / "bundles" / f"{bundle['preset']}_{_slugify(move)}.json"
+        b_dir = bundles_dir or (ROOT / "results" / "bundles")
+        target_bundle = b_dir / f"{bundle['preset']}_{_slugify(move)}.json"
     target_bundle.parent.mkdir(parents=True, exist_ok=True)
     target_bundle.write_text(serialized, encoding="utf-8")
     return bundle

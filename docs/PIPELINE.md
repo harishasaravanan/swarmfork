@@ -15,27 +15,29 @@ This living document tracks the actual data flow and shapes across SwarmFork. St
   Launch Move (str) ---> score_launch_move(move) -> root_event [implemented G2]
         |            +-> LLMAdapter (off|replay|record|live) [implemented G0]
         |            +-> generate_events() / select_template_events() [implemented G2]
-        |                  3 events per parent (diversity-checked, probs sum=1.0)
         v
   build_tree(depth=3, branching=3) [implemented G2]
         |  40 nodes total (1 root + 39 branches, 27 leaves)
-        |  per node: simulate_node() -> float16-quantized state[500]
-        |            compute_node_metrics() -> {approval, churn, polarization, value_r, disaster}
         v
   compute_plan_metrics(nodes, personas) [implemented G2]
         |  {expected_value, worst_case, worst_path, p_disaster, top_objections}
         |
         +---> Auto-Win (shock_dampening <= 0.5) [planned P4]
         v
-  EventBus -> runs/tmp/<id>/events.jsonl -> bundle.json + summary.md + results/bundles/*.json [implemented G2]
+  EventBus -> events.jsonl -> bundle.json + results/bundles/*.json [implemented G2]
+        |
+        +---> FastAPI + WS (/api/run, /ws/{id}, /api/bundles) [implemented G3]
         |
         v
-  FastAPI + WebSocket + Offline HTML/Canvas/D3 Dashboard [planned P3]
+  Zero-CDN Dashboard (D3 tree + 500-dot Canvas + Persona Card) [implemented G3]
+    works via FastAPI (`make serve`) OR static bundle (`make demo-static`)
 ```
 
-## Implemented Shapes (through Gate G2)
-- **`data/event_templates.json`**: 30 objects matching `contracts/event.schema.json`.
-- **`TreeResult.nodes`**: list of 40 node dicts (`depth=3, branching=3`), each with `{id, parent_id, depth, event, path_probability, metrics, state[500]}`.
-- **`plan_metrics`**: `{expected_value: float, worst_case: float, worst_path: list[str], p_disaster: float, top_objections: list[dict]}`.
-- **`events.jsonl`**: newline-delimited JSON records `{type, ts, run_id, payload}` (`run.start`, `personas.ready`, `node.expanded`, `fallback.step`, `tree.done`, `metrics.ready`, `run.end`).
-- **`results/bundles/<preset>_<slug>.json`**: full bundle (`~339 KB` for depth-3, `500` personas, `1500` edges), schema-valid against `contracts/bundle.schema.json`.
+## Implemented Shapes (through Gate G3)
+- **FastAPI endpoints (`swarmfork/orchestrator/api.py`)**:
+  - `POST /api/run` `{move, preset, depth, mode, seed}` -> `{run_id}`
+  - `GET /api/run/{run_id}` -> full bundle JSON (`bundle.schema.json`)
+  - `GET /api/node/{run_id}/{node_id}` -> `{id, parent_id, depth, event, path_probability, metrics, state[500]}`
+  - `POST /api/persona/voice` `{run, node, persona_id}` -> `{persona_id, node_id, stance, text, mode, degraded}`
+  - `GET /api/bundles` -> `{bundles: [{name, url, size_bytes}]}`
+  - `WS /ws/{run_id}` -> stream of `{type, ts, run_id, payload}`
