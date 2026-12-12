@@ -33,6 +33,15 @@
     media_exposure: "media attention",
   };
 
+  const TRAIT_ADJ = {
+    price_sens: "price-sensitive",
+    tech_savvy: "tech-savvy",
+    risk_tol: "risk-tolerant",
+    loyalty: "brand-loyal",
+    influence: "socially influential",
+    media_exposure: "media-exposed",
+  };
+
   let currentBundle = null;
   let selectedNodeId = "n0";
   let selectedPersonaId = null;
@@ -127,9 +136,27 @@
 
   function describeTraitFactor(key, tVal, contrib) {
     const label = TRAIT_TEXT[key] || key;
-    const level = tVal >= 0.65 ? "high" : tVal <= 0.35 ? "low" : "moderate";
-    const dir = contrib >= 0 ? "helped" : "pushed against";
-    return `${level} ${label} (${tVal.toFixed(2)}) ${dir} (${contrib >= 0 ? "+" : ""}${contrib.toFixed(2)})`;
+    const adj = TRAIT_ADJ[key] || label;
+    const cmp =
+      Math.abs(tVal - 0.5) < 0.005
+        ? `near-average ${label}`
+        : tVal > 0.5
+          ? `more ${adj} than average`
+          : `less ${adj} than average`;
+    const verb =
+      contrib >= 0
+        ? tVal < 0.5
+          ? "softened the hit"
+          : "helped"
+        : tVal >= 0.5
+          ? "made it worse"
+          : "pushed against";
+    return `${cmp} (${tVal.toFixed(2)}) ${verb} (${contrib >= 0 ? "+" : ""}${contrib.toFixed(2)})`;
+  }
+
+  function shortTraitPhrase(entry) {
+    const dir = entry.tVal >= 0.5 ? "higher" : "lower";
+    return `my ${dir} ${entry.label}`;
   }
 
   function buildPersonaExplanation(persona, stance, pathNodes) {
@@ -156,42 +183,43 @@
       mood = "Supportive";
       moodClass = "mood-good";
       if (positives.length >= 2) {
-        thought = `"I'm staying on board — my ${positives[0].label} and ${positives[1].label} make ${evName} easy to accept."`;
+        thought = `"I'm staying on board — ${shortTraitPhrase(positives[0])} and ${shortTraitPhrase(positives[1])} make ${evName} easier to accept."`;
       } else if (positives.length === 1) {
-        thought = `"Overall this works for me, mainly because my ${positives[0].label} fits ${evName}."`;
+        thought = `"Overall this works for me, mainly because ${shortTraitPhrase(positives[0])} helps on ${evName}."`;
       } else {
         thought = `"I started out positive (${Number(persona.initial_stance || 0).toFixed(2)}) and haven't seen enough downside to leave."`;
       }
-      for (const p of positives.slice(0, 2)) why.push(describeTraitFactor(p.key, p.tVal, p.contrib));
-      if (negatives.length) {
-        why.push(`Counter-weight: ${describeTraitFactor(negatives[0].key, negatives[0].tVal, negatives[0].contrib)}`);
-      }
+      for (const p of positives.slice(0, 3)) why.push(describeTraitFactor(p.key, p.tVal, p.contrib));
     } else if (stance < -0.4) {
       mood = "Churning";
       moodClass = "mood-bad";
       if (negatives.length >= 2) {
-        thought = `"I'm ready to quit — ${evName} hits my ${negatives[0].label} and ${negatives[1].label} too hard."`;
+        thought = `"I'm ready to quit — ${evName} hits ${shortTraitPhrase(negatives[0])} and ${shortTraitPhrase(negatives[1])} too hard."`;
       } else if (negatives.length === 1) {
-        thought = `"I'm leaning toward leaving because of how ${evName} clashes with my ${negatives[0].label}."`;
+        thought = `"I'm leaning toward leaving because ${shortTraitPhrase(negatives[0])} clashes with ${evName}."`;
       } else {
         thought = `"Peer reactions and my starting skepticism pushed me past my churn point."`;
       }
-      for (const n of negatives.slice(0, 2)) why.push(describeTraitFactor(n.key, n.tVal, n.contrib));
-      if (positives.length) {
-        why.push(`Not enough to offset: ${describeTraitFactor(positives[0].key, positives[0].tVal, positives[0].contrib)}`);
-      }
+      for (const n of negatives.slice(0, 3)) why.push(describeTraitFactor(n.key, n.tVal, n.contrib));
     } else {
       mood = "Undecided";
       moodClass = "mood-shaky";
       if (positives.length && negatives.length) {
-        thought = `"I'm torn on ${evName}: my ${positives[0].label} helps, while ${negatives[0].label} pulls me back."`;
+        thought = `"I'm torn on ${evName}: ${shortTraitPhrase(positives[0])} helps, while ${shortTraitPhrase(negatives[0])} pulls me back."`;
       } else if (negatives.length) {
-        thought = `"I'm cautious about ${evName} because of ${negatives[0].label}, though not ready to quit yet."`;
+        thought = `"I'm cautious about ${evName} because of ${shortTraitPhrase(negatives[0])}, though not ready to quit yet."`;
+      } else if (positives.length) {
+        thought = `"I lean slightly positive on ${evName} thanks to ${shortTraitPhrase(positives[0])}, though I'm still watching."`;
       } else {
         thought = `"I'm watching how others react to ${evName} before making up my mind."`;
       }
-      if (positives.length) why.push(describeTraitFactor(positives[0].key, positives[0].tVal, positives[0].contrib));
-      if (negatives.length) why.push(describeTraitFactor(negatives[0].key, negatives[0].tVal, negatives[0].contrib));
+      if (stance < 0) {
+        if (negatives.length) why.push(describeTraitFactor(negatives[0].key, negatives[0].tVal, negatives[0].contrib));
+        if (positives.length) why.push(describeTraitFactor(positives[0].key, positives[0].tVal, positives[0].contrib));
+      } else {
+        if (positives.length) why.push(describeTraitFactor(positives[0].key, positives[0].tVal, positives[0].contrib));
+        if (negatives.length) why.push(describeTraitFactor(negatives[0].key, negatives[0].tVal, negatives[0].contrib));
+      }
     }
 
     if (!why.length) {

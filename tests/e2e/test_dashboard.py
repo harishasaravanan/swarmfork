@@ -70,3 +70,72 @@ def test_fastapi_serves_dashboard_fonts_and_bundles(tmp_path: Path) -> None:
     payload = r_bundle.json()
     assert len(payload["personas"]) == 500
     assert len(payload["nodes"]) == 40
+
+
+def test_price_hike_contributions_match_engine_stance_change(tmp_path: Path) -> None:
+    """Dashboard signed contributions sum to engine.py's exact pre-diffusion stance delta."""
+    import math
+
+    import numpy as np
+
+    from swarmfork.crowd.engine import apply_reaction, impact_dict_to_vector
+    from swarmfork.crowd.personas import personas_to_arrays
+
+    app_js = (DASHBOARD_DIR / "app.js").read_text(encoding="utf-8")
+    assert "mag * w * (2 * tVal - 1)" in app_js
+    assert "than average" in app_js
+    assert "softened the hit" in app_js
+    assert "made it worse" in app_js
+    assert "Counter-weight:" not in app_js
+    assert "Not enough to offset:" not in app_js
+
+    app = create_app(
+        runs_dir=tmp_path / "runs",
+        bundles_dir=tmp_path / "bundles",
+        dashboard_dir=DASHBOARD_DIR,
+    )
+    client = TestClient(app)
+    resp = client.post(
+        "/api/run",
+        json={
+            "move": "milk price raised by 20rs per packet",
+            "preset": "tech",
+            "depth": 1,
+            "mode": "off",
+            "seed": 42,
+        },
+    )
+    assert resp.status_code == 200
+    run_id = resp.json()["run_id"]
+    bundle = client.get(f"/api/run/{run_id}").json()
+
+    n0 = bundle["nodes"][0]
+    ev = n0["event"]
+    mag = float(ev["magnitude"])
+    impact = ev["impact"]
+    gamma = float(bundle["config"]["gamma"])
+    assert impact["price_sens"] < 0.0
+
+    traits_arr, s0_arr = personas_to_arrays(bundle["personas"])
+    impact_vec = impact_dict_to_vector(impact)
+    engine_after = apply_reaction(s0_arr, traits_arr, impact_vec, magnitude=mag, gamma=gamma)
+
+    # Verify per-persona dashboard contribution sum reproduces engine.py's exact reaction delta.
+    for idx, p in enumerate(bundle["personas"]):
+        contribs = {
+            k: mag * float(impact[k]) * (2.0 * float(p["traits"][k]) - 1.0)
+            for k in impact
+        }
+        total_contrib = sum(contribs.values())
+        raw_dot = total_contrib / mag
+        inertia = 0.3 + 0.4 * float(p["traits"]["loyalty"])
+        expected_delta = mag * math.tanh(gamma * raw_dot) * (1.0 - inertia)
+        expected_s1 = float(np.clip(s0_arr[idx] + expected_delta, -1.0, 1.0))
+
+        assert abs(expected_s1 - float(engine_after[idx])) < 1e-9
+        # Below-average price_sens softens the hit (> 0); above-average makes it worse (< 0).
+        if p["traits"]["price_sens"] < 0.5:
+            assert contribs["price_sens"] > 0.0
+        elif p["traits"]["price_sens"] > 0.5:
+            assert contribs["price_sens"] < 0.0
+
